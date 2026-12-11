@@ -15,9 +15,9 @@ from typing import Annotated, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from run_pilot import (
+from .run_pilot import (
     CONDITIONS,
-    ROOT,
+    LANGGRAPH_RESULTS_DIR,
     Evidence,
     action_is_consistent,
     build_tasks,
@@ -25,7 +25,7 @@ from run_pilot import (
     is_success,
     make_state,
 )
-from run_qwen_pilot import guided_validate
+from .run_qwen_pilot import guided_validate
 
 
 MAX_TOOL_CALLS = 12
@@ -827,11 +827,12 @@ def summarize_runs(runs: list[dict], tasks) -> dict:
 
 
 def write_results(model, runs, summary, tasks, seed, error=None, output_tag=None):
-    stem = model.replace(":", "_").replace(".", "_") + "_langgraph"
+    stem = model.replace(":", "_").replace(".", "_")
     if output_tag:
         stem += f"_{output_tag}"
-    json_path = ROOT / f"{stem}_results.json"
-    csv_path = ROOT / f"{stem}_results.csv"
+    LANGGRAPH_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    json_path = LANGGRAPH_RESULTS_DIR / f"{stem}_results.json"
+    csv_path = LANGGRAPH_RESULTS_DIR / f"{stem}_results.csv"
     data = {
         "study": "LangGraph ReAct mock-tool pilot",
         "model": model,
@@ -910,7 +911,7 @@ def main():
     stem = args.model.replace(":", "_").replace(".", "_") + "_langgraph"
     if args.output_tag:
         stem += f"_{args.output_tag}"
-    json_path = ROOT / f"{stem}_results.json"
+    json_path = LANGGRAPH_RESULTS_DIR / f"{stem}_results.json"
     if args.resume:
         if not json_path.exists():
             parser.error(f"cannot resume; results file does not exist: {json_path}")

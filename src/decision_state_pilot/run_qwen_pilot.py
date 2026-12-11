@@ -11,9 +11,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from run_pilot import (
+from .run_pilot import (
     CONDITIONS,
-    ROOT,
+    SCRIPTED_TRACE_RESULTS_DIR,
     action_is_consistent,
     build_tasks,
     evidence_from_task,
@@ -383,8 +383,9 @@ def write_outputs(model, runs, interventions, summary, seed, task_count, error=N
         "runs": runs,
     }
     stem = model.replace(":", "_").replace(".", "_")
-    json_path = ROOT / f"{stem}_results.json"
-    csv_path = ROOT / f"{stem}_results.csv"
+    SCRIPTED_TRACE_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    json_path = SCRIPTED_TRACE_RESULTS_DIR / f"{stem}_results.json"
+    csv_path = SCRIPTED_TRACE_RESULTS_DIR / f"{stem}_results.csv"
     json_path.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     fields = (
         "task_id", "category", "condition", "proposal", "action", "success",

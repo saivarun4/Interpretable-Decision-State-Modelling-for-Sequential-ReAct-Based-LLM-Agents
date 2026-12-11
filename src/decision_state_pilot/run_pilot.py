@@ -12,7 +12,10 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
+DETERMINISTIC_RESULTS_DIR = ROOT / "results" / "deterministic"
+SCRIPTED_TRACE_RESULTS_DIR = ROOT / "results" / "scripted_trace"
+LANGGRAPH_RESULTS_DIR = ROOT / "results" / "langgraph" / "full"
 CONDITIONS = ("baseline", "observation", "decision_guided")
 FAULT_CATEGORIES = (
     "incorrect_tool_output",
@@ -542,6 +545,7 @@ def summarize(runs: list[dict]) -> dict:
 
 
 def write_results(runs: list[dict], interventions: list[dict], summary: dict, seed: int) -> None:
+    DETERMINISTIC_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     results = {
         "study": "Interpretable Decision-State Modelling for Sequential ReAct-Based LLM Agents",
         "seed": seed,
@@ -553,7 +557,7 @@ def write_results(runs: list[dict], interventions: list[dict], summary: dict, se
         "interventions": interventions,
         "runs": runs,
     }
-    (ROOT / "results.json").write_text(
+    (DETERMINISTIC_RESULTS_DIR / "results.json").write_text(
         json.dumps(results, indent=2) + "\n", encoding="utf-8"
     )
     fields = (
@@ -568,7 +572,7 @@ def write_results(runs: list[dict], interventions: list[dict], summary: dict, se
         "evidence_action_consistent",
         "trace",
     )
-    with (ROOT / "results.csv").open("w", newline="", encoding="utf-8") as handle:
+    with (DETERMINISTIC_RESULTS_DIR / "results.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         for run in runs:
@@ -611,7 +615,10 @@ def main() -> None:
                 "condition_run_count": len(runs),
                 "summary": summary,
                 "interventions": interventions,
-                "outputs": ["results.json", "results.csv"],
+                "outputs": [
+                    str(DETERMINISTIC_RESULTS_DIR / "results.json"),
+                    str(DETERMINISTIC_RESULTS_DIR / "results.csv"),
+                ],
             },
             indent=2,
         )

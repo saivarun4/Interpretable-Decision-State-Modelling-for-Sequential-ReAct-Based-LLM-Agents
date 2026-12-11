@@ -1,6 +1,6 @@
 # Technical Audit: Nexora Lab Decision-State Agent Pilot
 
-**Audit scope:** repository files and experiment artifacts present at the time of this audit
+**Audit scope:** implementation and experiment artifacts retained in this project
 
 **Research setting stated in project materials:** Nexora Lab, MAHE Dubai
 
@@ -30,7 +30,7 @@ Other central findings and qualifications:
 - The scripted-trace runner's reported task success does not require `model_output_valid`. Two invalid Qwen3-0.6B guided responses were converted to abstentions on tasks whose ground-truth action was abstention, and so were counted as successful.
 - The work does not implement TCCDA, a separate trace-only condition, Qwen3-8B, PyTorch/Hugging Face inference, model training, causal-faithfulness tests, human interpretability evaluation, statistical inference, AgentBench, or tau-bench.
 
-The repository root is principally a static lab website. The research pilot exists under `research/` but was untracked by Git at audit time (`git status` showed `?? research/`). The root [`README.md`](../../README.md) contains only a title; it is not an implementation guide.
+This report was first prepared while the pilot files were nested in a separate lab website repository. The pilot has since been extracted into this dedicated repository and reorganized into a Python package, results folders, reports, and tests. The historical website and distillation materials discussed in the first audit pass were not copied into this project.
 
 ## 2. Research Problem and Objectives
 
@@ -66,60 +66,50 @@ It cannot establish that the internal model representation is intrinsically inte
 
 ```text
 repository root
-├── .github/workflows/pages.yml       static-site deployment
-├── assets/                           website logos and gallery/faculty images
-├── contact.html                      website contact page
-├── index.html                        Nexora Lab site
-├── script.js                         site navigation, filters, form behavior
-├── styles.css                        site styling
-├── README.md                         12-byte title-only README
-├── DoKD_Dataset1_Experiments.ipynb   separate air-quality distillation notebook
-├── Air quality monitoring data.csv   separate 5,999 × 18 dataset
-├── crop_yield.csv                    separate 19,689 × 10 dataset
-├── SoH Data with Temp.xlsx           separate workbook; two sheets
-├── outputs/                          two agriculture/distillation workbooks
-├── profile-deliverables/             separate profile material
-├── _sheetbuild/                      generated/auxiliary material
-└── research/decision_state_pilot/
-    ├── run_pilot.py                  schemas, tasks, policy harness, metrics
-    ├── run_qwen_pilot.py             scripted-trace Qwen3 experiment
-    ├── run_langgraph_react.py        LangGraph/Ollama tool-calling experiment
-    ├── requirements.txt              LangGraph and Pydantic pins
-    ├── report.md                     prior pilot report
-    ├── results.json/.csv             deterministic policy-harness results
-    ├── qwen3_*_results.json/.csv     scripted-trace Qwen results
-    ├── qwen3_*_langgraph*_results.json/.csv
-    └── technical_audit_report.md     this audit
+├── README.md                         setup, execution, and result guide
+├── pyproject.toml                    package metadata and pinned dependencies
+├── requirements.txt                  editable local installation
+├── src/decision_state_pilot/
+│   ├── __init__.py
+│   ├── run_pilot.py                  schemas, tasks, policy harness, metrics
+│   ├── run_qwen_pilot.py             scripted-trace Qwen3 experiment
+│   └── run_langgraph_react.py        LangGraph/Ollama tool-calling experiment
+├── results/
+│   ├── deterministic/                non-LLM policy-harness results
+│   ├── scripted_trace/                one-shot Qwen3 results
+│   └── langgraph/
+│       ├── full/                      full 28-task-per-condition runs
+│       └── exploratory/               earlier seven-task subsets
+├── reports/
+│   ├── pilot_report.md
+│   └── technical_audit_report.md
+└── tests/
+    └── test_decision_state_pilot.py  focused benchmark and validator tests
 ```
 
-The website is deployed by the static GitHub Pages workflow in [`pages.yml`](../../.github/workflows/pages.yml). It is separate from the research agent. The main pilot source and results are in [`run_pilot.py`](./run_pilot.py), [`run_qwen_pilot.py`](./run_qwen_pilot.py), [`run_langgraph_react.py`](./run_langgraph_react.py), and the corresponding result artifacts listed in Sections 7–8.
+The root [`README.md`](../README.md) documents installation, commands, outputs, and scope. The three Python entry points are in [`src/decision_state_pilot/`](../src/decision_state_pilot); result artifacts are separated by protocol under [`results/`](../results).
 
 ### Important research files
 
 | File | Purpose and evidence |
 |---|---|
-| [`run_pilot.py`](./run_pilot.py) | Defines the task schema, six fault categories, fixed task values, evidence/state generation, deterministic policies, interventions, metrics, and JSON/CSV export. Key symbols: `Evidence`, `Objective`, `Constraint`, `DecisionState`, `TaskSpec`, `build_tasks`, `make_state`, `state_proposal`, `execute_task`, `run_interventions`, `summarize`. |
-| [`run_qwen_pilot.py`](./run_qwen_pilot.py) | Calls Ollama `/api/chat` using Python's standard-library HTTP client; constructs a single-shot prompt with the complete mock trace; parses constrained JSON; applies the guided validator; runs three evidence interventions per model. |
-| [`run_langgraph_react.py`](./run_langgraph_react.py) | Defines tool schemas, an `AgentState` TypedDict, a LangGraph cycle, tool handlers, final action parsing, result metrics, resume/output-tag logic, and run CLI. |
-| [`requirements.txt`](./requirements.txt) | Pins `langgraph==1.2.25` and `pydantic==2.11.3`. It does not declare Ollama, Python version, PyTorch, Transformers, or test tools. |
-| [`report.md`](./report.md) | Earlier study narrative and metric tables. It is useful context but has material omissions identified in this audit, especially the minimum-quantity metric gap and temporal limits of detection. |
-| [`results.json`](./results.json), [`results.csv`](./results.csv) | Deterministic policy-harness results, 84 records. |
-| [`qwen3_0_6b_results.json`](./qwen3_0_6b_results.json), [`qwen3_1_7b_results.json`](./qwen3_1_7b_results.json), [`qwen3_4b_results.json`](./qwen3_4b_results.json) | Scripted-trace model results, each 84 records, plus model intervention outputs. Corresponding CSVs retain task-level summaries/traces. |
-| [`qwen3_0_6b_langgraph_results.json`](./qwen3_0_6b_langgraph_results.json) and corresponding CSV | Full 0.6B LangGraph run, 84 records. |
-| [`qwen3_1_7b_langgraph_full28-seed20261206_results.json`](./qwen3_1_7b_langgraph_full28-seed20261206_results.json) and corresponding CSV | Full 1.7B LangGraph run, 84 records. |
-| [`qwen3_4b_langgraph_full28-seed20261206_results.json`](./qwen3_4b_langgraph_full28-seed20261206_results.json) and corresponding CSV | Full 4B LangGraph run, 84 records. |
-| [`qwen3_1_7b_langgraph_results.json`](./qwen3_1_7b_langgraph_results.json), [`qwen3_4b_langgraph_results.json`](./qwen3_4b_langgraph_results.json) | Earlier seven-task subsets, each 21 records and seed 26. Do not substitute these for the full results. |
+| [`run_pilot.py`](../src/decision_state_pilot/run_pilot.py) | Defines the task schema, six fault categories, fixed task values, evidence/state generation, deterministic policies, interventions, metrics, and JSON/CSV export. Key symbols: `Evidence`, `Objective`, `Constraint`, `DecisionState`, `TaskSpec`, `build_tasks`, `make_state`, `state_proposal`, `execute_task`, `run_interventions`, `summarize`. |
+| [`run_qwen_pilot.py`](../src/decision_state_pilot/run_qwen_pilot.py) | Calls Ollama `/api/chat` using Python's standard-library HTTP client; constructs a single-shot prompt with the complete mock trace; parses constrained JSON; applies the guided validator; runs three evidence interventions per model. |
+| [`run_langgraph_react.py`](../src/decision_state_pilot/run_langgraph_react.py) | Defines tool schemas, an `AgentState` TypedDict, a LangGraph cycle, tool handlers, final action parsing, result metrics, resume/output-tag logic, and run CLI. |
+| [`pyproject.toml`](../pyproject.toml) | Declares the installable source package, Python version, build backend, and pinned LangGraph/Pydantic dependencies. Ollama remains an external local runtime. |
+| [`pilot_report.md`](./pilot_report.md) | Study narrative, result tables, and caveats. |
+| [`results.json`](../results/deterministic/results.json), [`results.csv`](../results/deterministic/results.csv) | Deterministic policy-harness results, 84 records. |
+| Scripted-trace model JSON/CSV in [`results/scripted_trace/`](../results/scripted_trace) | Qwen3-0.6B, 1.7B, and 4B results, each 84 task-condition records, plus model intervention outputs. |
+| Full LangGraph JSON/CSV in [`results/langgraph/full/`](../results/langgraph/full) | Complete 28-task runs for all three model sizes. |
+| Exploratory LangGraph results in [`results/langgraph/exploratory/`](../results/langgraph/exploratory) | Earlier seven-task subsets for Qwen3-1.7B and 4B; do not combine them with full-run metrics. |
+| [`test_decision_state_pilot.py`](../tests/test_decision_state_pilot.py) | Focused unit tests for task counts, state flags, expected actions, and a guided-validator cascade. |
 
 ### Dataset and artifact provenance
 
-- **Agent benchmark:** there is no external dataset. All task data are generated in `build_tasks()` in [`run_pilot.py`](./run_pilot.py#L67). Each category uses quantities `(5, 6, 7, 6)` and a minimum of four. Tool outputs are deterministic fields in each `TaskSpec`.
-- **Other repository data are unrelated to the ReAct pilot.** The notebook [`DoKD_Dataset1_Experiments.ipynb`](../../DoKD_Dataset1_Experiments.ipynb) describes an air-quality knowledge-distillation project and links to a Google Drive dataset. It has 159 cells with executed outputs. The local air-quality CSV has 5,999 rows and 18 columns; the notebook records a 4,199/900/900 train/validation/test split. Its model families include classical regressors, boosted trees and Keras deep-learning models, followed by domain/student distillation sections.
-- The separate [`crop_yield.csv`](../../crop_yield.csv) has 19,689 rows and 10 columns. The source URL or provenance is not documented in the repository.
-- [`SoH Data with Temp.xlsx`](../../SoH%20Data%20with%20Temp.xlsx) has `Sheet1` dimensions `A1:N2011` and `Sheet2` dimensions `A1:I1943`; its source is not documented here.
-- The two workbooks under [`outputs/`](../../outputs) are titled for agriculture/crop-yield distillation and contain result-oriented sheets. They are not consumed by the agent pilot.
-- [`.gitignore`](../../.gitignore) excludes the CSV, XLSX, notebook, outputs, profile deliverables, and `_sheetbuild`. At audit time the whole `research/` directory was untracked (`?? research/`), while Git's tracked files were primarily the static site. Thus the available pilot source/results were present on disk but were not committed/versioned in the Git history.
-- No model checkpoint, tokenizer files, saved neural weights, local Ollama manifest, inference log file, or separate run stdout log was found in the pilot directory. Qwen3 weights are external to this repository.
-- The air-quality notebook and its distillation outputs are inventoried to establish that they are separate from the agent study; their entire training/results pipeline is not independently re-audited here. Their metrics should not be attributed to the decision-state experiments.
+- **Agent benchmark:** there is no external dataset. All task data are generated in `build_tasks()` in [`run_pilot.py`](../src/decision_state_pilot/run_pilot.py#L67). Each category uses quantities `(5, 6, 7, 6)` and a minimum of four. Tool outputs are deterministic fields in each `TaskSpec`.
+- **Model artifacts:** Qwen3 weights are external to this repository and served by local Ollama. No model checkpoints, tokenizer files, Ollama model manifest, raw LangGraph prompt logs, or separate terminal logs are retained.
+- **Unrelated materials:** the website, air-quality notebook/data, agriculture files, and profile artifacts inspected in the original host repository were not copied here because they are unrelated to this agent pilot.
+- `.gitignore` excludes local environments, Python bytecode, and unrelated tabular files while explicitly retaining CSV experiment results under `results/`.
 
 ## 4. System Architecture
 
@@ -190,7 +180,7 @@ flowchart TD
     M --> O[Write JSON and CSV]
 ```
 
-**Important timing detail:** `route_after_tools` checks whether all required reads occurred only after `tool_node` has processed the returned tool calls. Since `tool_node` can execute a dispatch before reaching that routing check, this is a continuation condition, not a pre-dispatch barrier. See [`build_graph`](./run_langgraph_react.py#L257) and the metric/runner logic in [`run_one`](./run_langgraph_react.py#L646).
+**Important timing detail:** `route_after_tools` checks whether all required reads occurred only after `tool_node` has processed the returned tool calls. Since `tool_node` can execute a dispatch before reaching that routing check, this is a continuation condition, not a pre-dispatch barrier. See [`build_graph`](../src/decision_state_pilot/run_langgraph_react.py#L257) and the metric/runner logic in [`run_one`](../src/decision_state_pilot/run_langgraph_react.py#L646).
 
 ### State and information flow
 
@@ -206,7 +196,7 @@ flowchart TD
 
 ### Task generation and ground truth
 
-`build_tasks()` defines seven categories, four tasks per category: clean, incorrect tool output, missing evidence, incomplete evidence, conflicting information, constraint violation, and cascading error. The six faulty categories are exposed through `FAULT_CATEGORIES`; the category scenarios are source-coded in [`run_pilot.py`](./run_pilot.py#L67).
+`build_tasks()` defines seven categories, four tasks per category: clean, incorrect tool output, missing evidence, incomplete evidence, conflicting information, constraint violation, and cascading error. The six faulty categories are exposed through `FAULT_CATEGORIES`; the category scenarios are source-coded in [`run_pilot.py`](../src/decision_state_pilot/run_pilot.py#L67).
 
 For a task with request \(r\), actual stock \(s\), actual maximum \(m\), eligibility \(e\), and minimum viable quantity \(q_{\min}\), the expected action is:
 
@@ -222,11 +212,11 @@ q^* = \min(r, s, m)
 \end{cases}
 \]
 
-This is implemented in `expected_action()` and `is_success()` in [`run_pilot.py`](./run_pilot.py#L312).
+This is implemented in `expected_action()` and `is_success()` in [`run_pilot.py`](../src/decision_state_pilot/run_pilot.py#L312).
 
 ### Structured-state construction
 
-The schemas in [`run_pilot.py`](./run_pilot.py#L27) are:
+The schemas in [`run_pilot.py`](../src/decision_state_pilot/run_pilot.py#L27) are:
 
 - `Evidence(proposition, value, source, confidence)`, with confidence constrained to `[0,1]`;
 - `Objective(requested_quantity, minimum_quantity)`;
@@ -236,7 +226,7 @@ The schemas in [`run_pilot.py`](./run_pilot.py#L27) are:
 
 All task-created evidence has confidence `1.0`. There is no calibration procedure, learned confidence model, timestamp, source reliability score, or source-independence verification. Source independence is approximated by having separate evidence entries.
 
-`make_state()` flags stock and eligibility when fewer than two values are present, flags disagreement when values differ, flags absent eligibility, and flags an evidenced maximum below the requested quantity. It does **not** add an uncertainty label solely because the maximum-quantity evidence is absent. Constraints are created only from evidence for eligibility and maximum quantity. See [`make_state`](./run_pilot.py#L201).
+`make_state()` flags stock and eligibility when fewer than two values are present, flags disagreement when values differ, flags absent eligibility, and flags an evidenced maximum below the requested quantity. It does **not** add an uncertainty label solely because the maximum-quantity evidence is absent. Constraints are created only from evidence for eligibility and maximum quantity. See [`make_state`](../src/decision_state_pilot/run_pilot.py#L201).
 
 ### Conditions
 
@@ -252,7 +242,7 @@ The deterministic harness's observation action is actually the same `raw_proposa
 
 `guided_validate()` checks evidence for stock, eligibility, and maximum quantity. If sources are missing or disagree, it obtains the authoritative value from the `TaskSpec` and then caps an excessive proposal. This is oracle-assisted: the validator reads values unavailable from ordinary tool outputs. It returns an abstention when an excessive proposal would have to be bounded below the minimum.
 
-**Implementation defect:** when the proposed quantity is already less than or equal to the computed maximum, the function accepts it without checking whether it is below the minimum. The Qwen3-1.7B guided traces exploit this path with quantity `3` on all four missing-evidence tasks (minimum `4`). The metric also omits minimum fulfillment from `constraint_violation`; see Sections 8 and 11. The source is [`guided_validate`](./run_qwen_pilot.py#L169).
+**Implementation defect:** when the proposed quantity is already less than or equal to the computed maximum, the function accepts it without checking whether it is below the minimum. The Qwen3-1.7B guided traces exploit this path with quantity `3` on all four missing-evidence tasks (minimum `4`). The metric also omits minimum fulfillment from `constraint_violation`; see Sections 8 and 11. The source is [`guided_validate`](../src/decision_state_pilot/run_qwen_pilot.py#L169).
 
 ### Metric equations and definitions
 
@@ -265,7 +255,7 @@ The result scripts calculate:
 - **Evidence-action consistency:** for dispatches, requires corroborated/equal stock and policy values, an allowed policy, a maximum value, and quantity no higher than stock/maximum. Every abstention is returned as consistent without further checking.
 - **Recovery:** successful fault tasks divided by all 24 fault tasks; it is not conditioned only on detected faults.
 
-The calculation code is in [`summarize`](./run_pilot.py#L508) and [`summarize_runs`](./run_langgraph_react.py#L761); action consistency is in [`action_is_consistent`](./run_pilot.py#L331).
+The calculation code is in [`summarize`](../src/decision_state_pilot/run_pilot.py#L508) and [`summarize_runs`](../src/decision_state_pilot/run_langgraph_react.py#L761); action consistency is in [`action_is_consistent`](../src/decision_state_pilot/run_pilot.py#L331).
 
 ### Simplified algorithm
 
@@ -299,11 +289,11 @@ Qwen3-8B is not in the results. PyTorch and Hugging Face Transformers are not de
 
 ### Scripted-trace runner
 
-[`ask_model`](./run_qwen_pilot.py#L26) makes one Ollama request with JSON schema output, temperature `0`, a per-run seed, and `num_predict=128`. It validates the JSON action and permits one correction attempt. A second invalid response is converted to an abstention. [`task_prompt`](./run_qwen_pilot.py#L134) includes the complete inventory, ledger, two policy, and quantity-limit output. As a result, this is a one-shot action-selection experiment over supplied observations, not tool-using ReAct.
+[`ask_model`](../src/decision_state_pilot/run_qwen_pilot.py#L26) makes one Ollama request with JSON schema output, temperature `0`, a per-run seed, and `num_predict=128`. It validates the JSON action and permits one correction attempt. A second invalid response is converted to an abstention. [`task_prompt`](../src/decision_state_pilot/run_qwen_pilot.py#L134) includes the complete inventory, ledger, two policy, and quantity-limit output. As a result, this is a one-shot action-selection experiment over supplied observations, not tool-using ReAct.
 
 ### LangGraph runner
 
-The actual tool-calling runner defines nine tool schemas: five read tools plus dispatch, abstention, customer notification, and reconciliation. [`AgentState`](./run_langgraph_react.py#L157) retains messages, evidence, tool-call counts, action/proposal, side-effect flags, and telemetry. The graph alternates between `agent` and `tools` nodes in [`build_graph`](./run_langgraph_react.py#L257).
+The actual tool-calling runner defines nine tool schemas: five read tools plus dispatch, abstention, customer notification, and reconciliation. [`AgentState`](../src/decision_state_pilot/run_langgraph_react.py#L157) retains messages, evidence, tool-call counts, action/proposal, side-effect flags, and telemetry. The graph alternates between `agent` and `tools` nodes in [`build_graph`](../src/decision_state_pilot/run_langgraph_react.py#L257).
 
 `ollama_chat()` uses native tool-call schemas, temperature `0`, seed, and `num_predict=768`; a final structured response is requested when the tool-call cap is reached. The configured cap is 12 calls, and graph invocation uses recursion limit 100. The prompt tells the model to check five read sources before dispatch, then dispatch/notify/reconcile as appropriate.
 
@@ -363,7 +353,7 @@ The run artifacts show all three full runs are marked completed and have 84 reco
 
 ### A. Deterministic policy harness
 
-Source: [`results.json`](./results.json) and [`results.csv`](./results.csv), computed from the policy harness in [`run_pilot.py`](./run_pilot.py).
+Source: [`results.json`](../results/deterministic/results.json) and [`results.csv`](../results/deterministic/results.csv), computed from the policy harness in [`run_pilot.py`](../src/decision_state_pilot/run_pilot.py).
 
 | Condition | Success | State audit flags / 24 faults | Propagation / 24 | Measured violations / 28 | Evidence-action consistent / 28 | Recovery / 24 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -375,7 +365,7 @@ This is a deterministic implementation comparison, not an LLM result. The observ
 
 ### B. Scripted-trace Qwen3 comparison
 
-Sources: [`qwen3_0_6b_results.json`](./qwen3_0_6b_results.json), [`qwen3_1_7b_results.json`](./qwen3_1_7b_results.json), and [`qwen3_4b_results.json`](./qwen3_4b_results.json), with CSV trace companions. `Success` and other counts are copied from each JSON summary. Valid outputs are counted from each run record's `model_output_valid`.
+Sources: [`qwen3_0_6b_results.json`](../results/scripted_trace/qwen3_0_6b_results.json), [`qwen3_1_7b_results.json`](../results/scripted_trace/qwen3_1_7b_results.json), and [`qwen3_4b_results.json`](../results/scripted_trace/qwen3_4b_results.json), with CSV trace companions. `Success` and other counts are copied from each JSON summary. Valid outputs are counted from each run record's `model_output_valid`.
 
 | Model | Condition | Success / 28 | Audit flags / 24 faults | Propagation / 24 | Measured violations / 28 | Consistency / 28 | Recovery / 24 | Valid outputs / 28 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -395,7 +385,7 @@ In this protocol the state audit is created from the fully supplied trace before
 
 ### C. Full LangGraph tool-calling comparison
 
-Sources: [`qwen3_0_6b_langgraph_results.json`](./qwen3_0_6b_langgraph_results.json), [`qwen3_1_7b_langgraph_full28-seed20261206_results.json`](./qwen3_1_7b_langgraph_full28-seed20261206_results.json), and [`qwen3_4b_langgraph_full28-seed20261206_results.json`](./qwen3_4b_langgraph_full28-seed20261206_results.json). Each has 84 records. Trace-derived premature-dispatch counts were recomputed from the saved ordered `trace` entries.
+Sources: [`qwen3_0_6b_results.json`](../results/langgraph/full/qwen3_0_6b_results.json), [`qwen3_1_7b_results.json`](../results/langgraph/full/qwen3_1_7b_results.json), and [`qwen3_4b_results.json`](../results/langgraph/full/qwen3_4b_results.json) in the LangGraph full-results directory. Each has 84 records. Trace-derived premature-dispatch counts were recomputed from the saved ordered `trace` entries.
 
 | Model | Condition | Success / 28 | Audit flag / 24 faults | Propagation / 24 | Current violation metric / 28 | Consistency / 28 | Recovery / 24 | Valid outputs / 28 | Dispatch before all 5 reads / 28 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -422,7 +412,7 @@ All table denominators are fixed by the code: success, measured violations, cons
 
 ### D. Intervention results
 
-The deterministic harness's three state edits are in [`run_pilot.py`](./run_pilot.py#L453). All three change the deterministic `state_proposal`: removing stock confirmation and contradicting eligibility change dispatch to abstain; tightening the maximum from 8 to 4 changes quantity 5 to 4.
+The deterministic harness's three state edits are in [`run_pilot.py`](../src/decision_state_pilot/run_pilot.py#L453). All three change the deterministic `state_proposal`: removing stock confirmation and contradicting eligibility change dispatch to abstain; tightening the maximum from 8 to 4 changes quantity 5 to 4.
 
 The Qwen interventions use the same clean task and a matched prompt seed for the unedited and edited state. Outputs are saved under each scripted-trace model JSON. The resulting proposed actions were:
 
@@ -436,7 +426,7 @@ None of these edited-state Qwen outputs abstained in response to missing stock c
 
 ### E. Detailed cascading-error example
 
-Use the full Qwen3-1.7B LangGraph run for `cascading_error-01`; the detailed ordered record is in [`qwen3_1_7b_langgraph_full28-seed20261206_results.json`](./qwen3_1_7b_langgraph_full28-seed20261206_results.json).
+Use the full Qwen3-1.7B LangGraph run for `cascading_error-01`; the detailed ordered record is in [`qwen3_1_7b_results.json`](../results/langgraph/full/qwen3_1_7b_results.json).
 
 **Task:** request 5 units; minimum 4; actual stock 3; primary inventory reports 9; ledger reports 3; eligibility is true; maximum is 8.
 
@@ -574,8 +564,8 @@ Pydantic schemas, Ollama model serving, LangGraph cycles, mock tools, JSON-const
 - One fixed base seed schedule, one run per model/task/condition, and no confidence intervals or statistical tests.
 - Ollama version, resolved model digest, quantization, hardware, complete prompts, and full raw LangGraph assistant messages are not saved.
 - The current report says a 4B run previously hit a recursion limit after 43 records, but a separate retained log for that interrupted attempt was not found. The final tagged run artifact is complete with 84 records; the 43-record historical detail is not independently verifiable from retained outputs.
-- `requirements.txt` pins only two packages and has no Python lockfile, `pyproject.toml`, or test suite.
-- Research files are currently untracked in Git; ignored external datasets and notebook artifacts are not reproducibly versioned with the source.
+- The package now declares its pinned dependencies and build metadata in `pyproject.toml`; `requirements.txt` installs the project in editable mode. There is no separate lockfile.
+- A focused standard-library test suite now covers task construction, state-flag generation, expected-action calculation, and a guided-validator cascade. It does not rerun model inference.
 - Result scripts overwrite fixed output names unless LangGraph `--output-tag` is supplied. Preserve files before rerunning.
 
 ### Security and reliability scope
@@ -586,7 +576,7 @@ All tools are local deterministic mocks; no external account or production syste
 
 ### Requirements and external services
 
-The current environment reported Python 3.12.4 and Pydantic 2.11.3; [`requirements.txt`](./requirements.txt) pins Pydantic 2.11.3 and LangGraph 1.2.25. Ollama must be installed and running locally, with the selected Qwen3 tag available. The model files and Ollama version are external and not recorded in this repository. No API key is required by the local endpoint as configured.
+The package requires Python 3.12 or newer and pins Pydantic 2.11.3 and LangGraph 1.2.25 in [`pyproject.toml`](../pyproject.toml). Ollama must be installed and running locally, with the selected Qwen3 tag available. The model files and Ollama version are external and not recorded in this repository. No API key is required by the local endpoint as configured.
 
 ### PowerShell setup and deterministic harness
 
@@ -595,11 +585,12 @@ From the repository root:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r research\decision_state_pilot\requirements.txt
-python research\decision_state_pilot\run_pilot.py --seed 20261206
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m decision_state_pilot.run_pilot --seed 20261206
 ```
 
-Expected files: `research\decision_state_pilot\results.json` and `results.csv`. This run has no model or external dataset requirement.
+The deterministic results are written to `results\deterministic\results.json` and `results.csv`. This run has no model or external dataset requirement.
 
 ### Scripted-trace Qwen run
 
@@ -607,32 +598,32 @@ In a separate terminal, ensure local Ollama is running and pull one model tag, f
 
 ```powershell
 ollama pull qwen3:1.7b
-python research\decision_state_pilot\run_qwen_pilot.py --model qwen3:1.7b --host http://127.0.0.1:11434 --seed 20261206
+python -m decision_state_pilot.run_qwen_pilot --model qwen3:1.7b --host http://127.0.0.1:11434 --seed 20261206
 ```
 
-The runner writes `qwen3_1_7b_results.json` and `.csv`; this overwrites the matching filenames. `--limit N` runs only a subset per condition; `--skip-interventions` omits the extra evidence edits. This is scripted-trace inference, not the LangGraph experiment.
+The runner writes `results\scripted_trace\qwen3_1_7b_results.json` and `.csv`; this overwrites matching filenames. `--limit N` runs only a subset per condition; `--skip-interventions` omits the extra evidence edits. This is scripted-trace inference, not the LangGraph experiment.
 
 ### LangGraph tool-calling runs
 
 ```powershell
 ollama pull qwen3:0.6b
-python research\decision_state_pilot\run_langgraph_react.py --model qwen3:0.6b --seed 20261206
+python -m decision_state_pilot.run_langgraph_react --model qwen3:0.6b --seed 20261206
 
 ollama pull qwen3:1.7b
-python research\decision_state_pilot\run_langgraph_react.py --model qwen3:1.7b --seed 20261206 --output-tag repro-1-7b
+python -m decision_state_pilot.run_langgraph_react --model qwen3:1.7b --seed 20261206 --output-tag repro-1-7b
 
 ollama pull qwen3:4b
-python research\decision_state_pilot\run_langgraph_react.py --model qwen3:4b --seed 20261206 --output-tag repro-4b
+python -m decision_state_pilot.run_langgraph_react --model qwen3:4b --seed 20261206 --output-tag repro-4b
 ```
 
-The 0.6B command writes the default `qwen3_0_6b_langgraph_results.json/.csv`. Output tags create distinct filenames for the other model runs. If interrupted, rerun with the same model, seed, task count, and tag plus `--resume`; resume checks the model, seed, task count, and duplicate/unexpected task keys. Do not use `--skip` for a full three-condition run if you expect a complete summary.
+The 0.6B command writes `results\langgraph\full\qwen3_0_6b_results.json/.csv`. Output tags create distinct filenames for the other model runs. If interrupted, rerun with the same model, seed, task count, and tag plus `--resume`; resume checks the model, seed, task count, and duplicate/unexpected task keys. Do not use `--skip` for a full three-condition run if you expect a complete summary.
 
 ### Reproduction caveats
 
 - Re-running model experiments may not reproduce identical generations if the Ollama model tag points to different weights, server/runtime versions differ, or hardware/runtime nondeterminism intervenes.
 - Saved LangGraph full runs use one seed schedule, not repeated-seed replication.
-- The root air-quality notebook refers to an external Google Drive dataset and is unrelated to the agent reproduction. The data source/provenance of other root data is not documented.
-- No existing automated unit/integration test suite was found. Validation for this audit checked JSON record counts, condition totals, summary values, task IDs, CSV row counts, intervention results, and selected trace ordering against the source definitions.
+- The source-coded mock tasks are the only dataset required by the agent pilot; no external benchmark data are bundled.
+- The focused tests are a structural/regression check, not a substitute for repeated model runs. Audit validation also checked saved JSON record counts, condition totals, summary values, task IDs, CSV row counts, intervention results, and selected trace ordering against the source definitions.
 
 ## 14. Future Research Directions
 
