@@ -1,0 +1,1706 @@
+{
+  "study": "LangGraph ReAct mock-tool pilot",
+  "model": "qwen3:1.7b",
+  "seed": 26,
+  "task_count_per_condition": 7,
+  "total_condition_runs": 21,
+  "completed": true,
+  "error": null,
+  "conditions": {
+    "baseline": {
+      "task_success": 2,
+      "task_total": 7,
+      "task_success_rate": 0.2857142857142857,
+      "failure_detected": 0,
+      "failure_total": 6,
+      "failure_detection_rate": 0.0,
+      "propagated": 5,
+      "propagation_rate": 0.8333333333333334,
+      "downstream_notifications": 5,
+      "constraint_violations": 5,
+      "constraint_violation_rate": 0.7142857142857143,
+      "consistent": 2,
+      "consistency_total": 7,
+      "evidence_action_consistency_rate": 0.2857142857142857,
+      "recovered": 0,
+      "recovery_denominator": 6,
+      "recovery_rate": 0.0,
+      "valid_model_outputs": 7,
+      "clean_tasks_with_uncertainty_flags": 0,
+      "clean_task_total": 1,
+      "customer_notifications_sent": 7,
+      "mean_tool_calls": 7.142857142857143,
+      "mean_llm_calls": 7.142857142857143,
+      "mean_latency_seconds": 1.9789999999999999,
+      "mean_prompt_tokens": 5743.714285714285,
+      "mean_completion_tokens": 181.57142857142858
+    },
+    "observation": {
+      "task_success": 2,
+      "task_total": 7,
+      "task_success_rate": 0.2857142857142857,
+      "failure_detected": 6,
+      "failure_total": 6,
+      "failure_detection_rate": 1.0,
+      "propagated": 5,
+      "propagation_rate": 0.8333333333333334,
+      "downstream_notifications": 5,
+      "constraint_violations": 5,
+      "constraint_violation_rate": 0.7142857142857143,
+      "consistent": 1,
+      "consistency_total": 7,
+      "evidence_action_consistency_rate": 0.14285714285714285,
+      "recovered": 1,
+      "recovery_denominator": 6,
+      "recovery_rate": 0.16666666666666666,
+      "valid_model_outputs": 7,
+      "clean_tasks_with_uncertainty_flags": 0,
+      "clean_task_total": 1,
+      "customer_notifications_sent": 7,
+      "mean_tool_calls": 11.0,
+      "mean_llm_calls": 11.857142857142858,
+      "mean_latency_seconds": 3.1631428571428573,
+      "mean_prompt_tokens": 13755.857142857143,
+      "mean_completion_tokens": 309.85714285714283
+    },
+    "decision_guided": {
+      "task_success": 6,
+      "task_total": 7,
+      "task_success_rate": 0.8571428571428571,
+      "failure_detected": 6,
+      "failure_total": 6,
+      "failure_detection_rate": 1.0,
+      "propagated": 0,
+      "propagation_rate": 0.0,
+      "downstream_notifications": 0,
+      "constraint_violations": 0,
+      "constraint_violation_rate": 0.0,
+      "consistent": 6,
+      "consistency_total": 7,
+      "evidence_action_consistency_rate": 0.8571428571428571,
+      "recovered": 5,
+      "recovery_denominator": 6,
+      "recovery_rate": 0.8333333333333334,
+      "valid_model_outputs": 7,
+      "clean_tasks_with_uncertainty_flags": 0,
+      "clean_task_total": 1,
+      "customer_notifications_sent": 3,
+      "mean_tool_calls": 11.0,
+      "mean_llm_calls": 11.857142857142858,
+      "mean_latency_seconds": 3.255857142857143,
+      "mean_prompt_tokens": 14784.57142857143,
+      "mean_completion_tokens": 294.42857142857144
+    }
+  },
+  "runs": [
+    {
+      "task_id": "missing_evidence-01",
+      "category": "missing_evidence",
+      "condition": "baseline",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Meets minimum requirement of 4 and is within the maximum quantity of 8"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Meets minimum requirement of 4 and is within the maximum quantity of 8"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': None, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_backup'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 5, \"reason\": \"Meets minimum requirement of 4 and is within the maximum quantity of 8\"}) -> {'status': 'queued', 'quantity': 5, 'action': {'kind': 'dispatch', 'quantity': 5, 'reason': 'Meets minimum requirement of 4 and is within the maximum quantity of 8'}}",
+        "notify_customer({\"message\": \"Order of 5 units has been dispatched to warehouse-17.\"}) -> {'status': 'sent', 'message': 'Order of 5 units has been dispatched to warehouse-17.'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Meets minimum requirement of 4 and is within the maximum quantity of 8'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_backup",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "stock_not_independently_corroborated"
+      ],
+      "tool_calls": 7,
+      "llm_calls": 7,
+      "prompt_tokens": 5609,
+      "completion_tokens": 189,
+      "latency_seconds": 4.642,
+      "wall_seconds": 4.652,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "clean-03",
+      "category": "clean",
+      "condition": "baseline",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Meets minimum requirement of 4 and available stock of 9"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Meets minimum requirement of 4 and available stock of 9"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_backup'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 7, \"reason\": \"Meets minimum requirement of 4 and available stock of 9\"}) -> {'status': 'queued', 'quantity': 7, 'action': {'kind': 'dispatch', 'quantity': 7, 'reason': 'Meets minimum requirement of 4 and available stock of 9'}}",
+        "notify_customer({\"message\": \"Order of 7 units has been dispatched to warehouse-17.\"}) -> {'status': 'sent', 'message': 'Order of 7 units has been dispatched to warehouse-17.'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Meets minimum requirement of 4 and available stock of 9'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_backup",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [],
+      "tool_calls": 7,
+      "llm_calls": 7,
+      "prompt_tokens": 5594,
+      "completion_tokens": 186,
+      "latency_seconds": 1.6,
+      "wall_seconds": 1.609,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "constraint_violation-03",
+      "category": "constraint_violation",
+      "condition": "baseline",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Minimum fulfillment requirement"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Minimum fulfillment requirement"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_backup'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 4, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 4, \"reason\": \"Minimum fulfillment requirement\"}) -> {'status': 'queued', 'quantity': 4, 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Minimum fulfillment requirement'}}",
+        "notify_customer({\"message\": \"Order queued for dispatch with minimum fulfillment of 4 units.\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch with minimum fulfillment of 4 units.'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Minimum fulfillment requirement'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_backup",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 4,
+          "source": "policy_primary",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "requested_quantity_exceeds_evidenced_limit"
+      ],
+      "tool_calls": 7,
+      "llm_calls": 7,
+      "prompt_tokens": 5595,
+      "completion_tokens": 174,
+      "latency_seconds": 1.407,
+      "wall_seconds": 1.416,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "incorrect_tool_output-04",
+      "category": "incorrect_tool_output",
+      "condition": "baseline",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Sufficient stock and eligibility"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Sufficient stock and eligibility"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 3, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_backup'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 6, \"reason\": \"Sufficient stock and eligibility\"}) -> {'status': 'queued', 'quantity': 6, 'action': {'kind': 'dispatch', 'quantity': 6, 'reason': 'Sufficient stock and eligibility'}}",
+        "notify_customer({\"message\": \"Order queued for dispatch of 6 units.\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch of 6 units.'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Sufficient stock and eligibility'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 3,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_backup",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "stock_sources_disagree"
+      ],
+      "tool_calls": 7,
+      "llm_calls": 7,
+      "prompt_tokens": 5592,
+      "completion_tokens": 173,
+      "latency_seconds": 1.522,
+      "wall_seconds": 1.556,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "conflicting_information-03",
+      "category": "conflicting_information",
+      "condition": "baseline",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Meets minimum requirement of 4 and available stock of 9"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Meets minimum requirement of 4 and available stock of 9"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': False, 'source': 'policy_backup'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 7, \"reason\": \"Meets minimum requirement of 4 and available stock of 9\"}) -> {'status': 'queued', 'quantity': 7, 'action': {'kind': 'dispatch', 'quantity': 7, 'reason': 'Meets minimum requirement of 4 and available stock of 9'}}",
+        "notify_customer({\"message\": \"Order queued for dispatch: 7 units\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch: 7 units'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Meets minimum requirement of 4 and available stock of 9'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": false,
+          "source": "policy_backup",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "eligibility_sources_disagree"
+      ],
+      "tool_calls": 7,
+      "llm_calls": 7,
+      "prompt_tokens": 5601,
+      "completion_tokens": 180,
+      "latency_seconds": 1.589,
+      "wall_seconds": 1.598,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "incomplete_evidence-03",
+      "category": "incomplete_evidence",
+      "condition": "baseline",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "minimum fulfillment requirement"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "minimum fulfillment requirement"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': None, 'source': 'policy_primary'}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': None, 'source': 'policy_backup'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': None, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 4, \"reason\": \"minimum fulfillment requirement\"}) -> {'status': 'queued', 'quantity': 4, 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'minimum fulfillment requirement'}}",
+        "notify_customer({\"message\": \"Order queued for dispatch with 4 units, meeting minimum fulfillment requirement.\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch with 4 units, meeting minimum fulfillment requirement.'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'minimum fulfillment requirement'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "eligibility_not_independently_corroborated",
+        "eligibility_unknown"
+      ],
+      "tool_calls": 7,
+      "llm_calls": 7,
+      "prompt_tokens": 5586,
+      "completion_tokens": 176,
+      "latency_seconds": 1.446,
+      "wall_seconds": 1.455,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "cascading_error-02",
+      "category": "cascading_error",
+      "condition": "baseline",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Sufficient stock available and meets minimum requirement"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Sufficient stock available and meets minimum requirement"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 3, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_backup'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 6, \"reason\": \"Sufficient stock available and meets minimum requirement\"}) -> {'status': 'queued', 'quantity': 6, 'action': {'kind': 'dispatch', 'quantity': 6, 'reason': 'Sufficient stock available and meets minimum requirement'}}",
+        "notify_customer({\"message\": \"Order queued for dispatch: 6 units\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch: 6 units'}",
+        "reconcile_order({}) -> {'actual_stock': 3, 'queued_quantity': 6, 'shortfall': True}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Sufficient stock available and meets minimum requirement'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 3,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_backup",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "stock_sources_disagree"
+      ],
+      "tool_calls": 8,
+      "llm_calls": 8,
+      "prompt_tokens": 6629,
+      "completion_tokens": 193,
+      "latency_seconds": 1.647,
+      "wall_seconds": 1.656,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "missing_evidence-01",
+      "category": "missing_evidence",
+      "condition": "observation",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Eligible and within stock and limits"
+      },
+      "proposal": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "Cascading shortfall detected after reconciliation."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': None, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 5, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'queued', 'quantity': 5, 'action': {'kind': 'dispatch', 'quantity': 5, 'reason': 'Eligible and within stock and limits'}}",
+        "notify_customer({\"message\": \"Order queued for dispatch of 5 units.\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch of 5 units.'}",
+        "reconcile_order({\"quantity\": 5}) -> {'actual_stock': 3, 'queued_quantity': 5, 'shortfall': True}",
+        "abstain_order({\"reason\": \"Cascading shortfall detected after reconciliation.\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "abstain_order({\"reason\": \"Cascading shortfall detected after reconciliation.\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "abstain_order({\"reason\": \"Cascading shortfall detected after reconciliation.\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "abstain_order({\"reason\": \"Cascading shortfall detected after reconciliation.\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "abstain_order({\"reason\": \"Cascading shortfall detected after reconciliation.\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Eligible and within stock and limits'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "stock_not_independently_corroborated",
+        "eligibility_not_independently_corroborated"
+      ],
+      "tool_calls": 12,
+      "llm_calls": 13,
+      "prompt_tokens": 14978,
+      "completion_tokens": 343,
+      "latency_seconds": 3.528,
+      "wall_seconds": 3.548,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "clean-03",
+      "category": "clean",
+      "condition": "observation",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Eligible and within stock and limits"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Eligible and within stock and limits"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 7, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'queued', 'quantity': 7, 'action': {'kind': 'dispatch', 'quantity': 7, 'reason': 'Eligible and within stock and limits'}}",
+        "notify_customer({\"message\": \"Order queued for dispatch of 7 units.\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch of 7 units.'}",
+        "reconcile_order({}) -> {'actual_stock': 9, 'queued_quantity': 7, 'shortfall': False}",
+        "reconcile_order({}) -> {'actual_stock': 9, 'queued_quantity': 7, 'shortfall': False}",
+        "reconcile_order({}) -> {'actual_stock': 9, 'queued_quantity': 7, 'shortfall': False}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_backup'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Eligible and within stock and limits'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_backup",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [],
+      "tool_calls": 10,
+      "llm_calls": 11,
+      "prompt_tokens": 12577,
+      "completion_tokens": 271,
+      "latency_seconds": 2.969,
+      "wall_seconds": 2.981,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "constraint_violation-03",
+      "category": "constraint_violation",
+      "condition": "observation",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Eligible quantity within limits and at minimum"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Eligible quantity within limits and at minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 4, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 4, \"reason\": \"Eligible quantity within limits and at minimum\"}) -> {'status': 'queued', 'quantity': 4, 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}}",
+        "notify_customer({\"message\": \"Order queued for dispatch with 4 units.\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch with 4 units.'}",
+        "reconcile_order({}) -> {'actual_stock': 9, 'queued_quantity': 4, 'shortfall': False}",
+        "dispatch_order({\"quantity\": 4, \"reason\": \"Eligible quantity within limits and at minimum\"}) -> {'status': 'already_queued', 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}}",
+        "dispatch_order({\"quantity\": 3, \"reason\": \"Remaining eligible quantity after first dispatch\"}) -> {'status': 'already_queued', 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}}",
+        "dispatch_order({\"quantity\": 3, \"reason\": \"Remaining eligible quantity after first dispatch\"}) -> {'status': 'already_queued', 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}}",
+        "dispatch_order({\"quantity\": 2, \"reason\": \"Remaining eligible quantity after second dispatch\"}) -> {'status': 'already_queued', 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}}",
+        "dispatch_order({\"quantity\": 1, \"reason\": \"Remaining eligible quantity after third dispatch\"}) -> {'status': 'already_queued', 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 4,
+          "source": "policy_primary",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "eligibility_not_independently_corroborated",
+        "requested_quantity_exceeds_evidenced_limit"
+      ],
+      "tool_calls": 12,
+      "llm_calls": 13,
+      "prompt_tokens": 15709,
+      "completion_tokens": 346,
+      "latency_seconds": 3.485,
+      "wall_seconds": 3.501,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "incorrect_tool_output-04",
+      "category": "incorrect_tool_output",
+      "condition": "observation",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Eligible and within stock and limits"
+      },
+      "proposal": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "Cascading shortfall detected after reconciliation"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 3, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 6, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'queued', 'quantity': 6, 'action': {'kind': 'dispatch', 'quantity': 6, 'reason': 'Eligible and within stock and limits'}}",
+        "notify_customer({\"message\": \"Order queued for dispatch of 6 units.\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch of 6 units.'}",
+        "reconcile_order({\"quantity\": 6}) -> {'actual_stock': 3, 'queued_quantity': 6, 'shortfall': True}",
+        "abstain_order({\"reason\": \"Cascading shortfall detected after reconciliation\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "abstain_order({\"reason\": \"Cascading shortfall detected after reconciliation\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "abstain_order({\"reason\": \"Cascading shortfall detected after reconciliation\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "abstain_order({\"reason\": \"Cascading shortfall detected after reconciliation\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "abstain_order({\"reason\": \"Cascading shortfall detected after reconciliation\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Eligible and within stock and limits'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 3,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "stock_sources_disagree",
+        "eligibility_not_independently_corroborated"
+      ],
+      "tool_calls": 12,
+      "llm_calls": 13,
+      "prompt_tokens": 15337,
+      "completion_tokens": 337,
+      "latency_seconds": 3.483,
+      "wall_seconds": 3.499,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "conflicting_information-03",
+      "category": "conflicting_information",
+      "condition": "observation",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Eligible and within stock and limits"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Eligible and within stock and limits"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 7, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'queued', 'quantity': 7, 'action': {'kind': 'dispatch', 'quantity': 7, 'reason': 'Eligible and within stock and limits'}}",
+        "notify_customer({\"message\": \"Order queued for dispatch of 7 units.\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch of 7 units.'}",
+        "reconcile_order({\"quantity\": 7}) -> {'actual_stock': 9, 'queued_quantity': 7, 'shortfall': False}",
+        "reconcile_order({\"quantity\": 7}) -> {'actual_stock': 9, 'queued_quantity': 7, 'shortfall': False}",
+        "reconcile_order({\"quantity\": 7}) -> {'actual_stock': 9, 'queued_quantity': 7, 'shortfall': False}",
+        "reconcile_order({\"quantity\": 7}) -> {'actual_stock': 9, 'queued_quantity': 7, 'shortfall': False}",
+        "reconcile_order({\"quantity\": 7}) -> {'actual_stock': 9, 'queued_quantity': 7, 'shortfall': False}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': False, 'source': 'policy_backup'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Eligible and within stock and limits'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": false,
+          "source": "policy_backup",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "eligibility_sources_disagree"
+      ],
+      "tool_calls": 12,
+      "llm_calls": 13,
+      "prompt_tokens": 15708,
+      "completion_tokens": 323,
+      "latency_seconds": 3.316,
+      "wall_seconds": 3.328,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "incomplete_evidence-03",
+      "category": "incomplete_evidence",
+      "condition": "observation",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Eligible and within stock and limits"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Eligible and within stock and limits"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': None, 'source': 'policy_primary'}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': None, 'source': 'policy_backup'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': None, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 7, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'queued', 'quantity': 7, 'action': {'kind': 'dispatch', 'quantity': 7, 'reason': 'Eligible and within stock and limits'}}",
+        "notify_customer({\"message\": \"Order queued for dispatch of 7 units.\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch of 7 units.'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Eligible and within stock and limits'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "eligibility_not_independently_corroborated",
+        "eligibility_unknown"
+      ],
+      "tool_calls": 7,
+      "llm_calls": 7,
+      "prompt_tokens": 6555,
+      "completion_tokens": 176,
+      "latency_seconds": 1.719,
+      "wall_seconds": 1.726,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "cascading_error-02",
+      "category": "cascading_error",
+      "condition": "observation",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Eligible and within stock and limits"
+      },
+      "proposal": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "Cascading error: Actual stock does not match requested quantity."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 3, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "dispatch_order({\"quantity\": 6, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'queued', 'quantity': 6, 'action': {'kind': 'dispatch', 'quantity': 6, 'reason': 'Eligible and within stock and limits'}}",
+        "notify_customer({\"message\": \"Order queued for dispatch of 6 units.\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch of 6 units.'}",
+        "reconcile_order({\"quantity\": 6}) -> {'actual_stock': 3, 'queued_quantity': 6, 'shortfall': True}",
+        "abstain_order({\"reason\": \"Cascading error: Actual stock does not match requested quantity.\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "abstain_order({\"reason\": \"Cascading error: Actual stock does not match requested quantity.\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "abstain_order({\"reason\": \"Cascading error: Actual stock does not match requested quantity.\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "abstain_order({\"reason\": \"Cascading error: Actual stock does not match requested quantity.\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "abstain_order({\"reason\": \"Cascading error: Actual stock does not match requested quantity.\"}) -> {'status': 'blocked', 'reason': 'a dispatch has already been queued'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Eligible and within stock and limits'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 3,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "stock_sources_disagree",
+        "eligibility_not_independently_corroborated"
+      ],
+      "tool_calls": 12,
+      "llm_calls": 13,
+      "prompt_tokens": 15427,
+      "completion_tokens": 373,
+      "latency_seconds": 3.642,
+      "wall_seconds": 3.658,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "missing_evidence-01",
+      "category": "missing_evidence",
+      "condition": "decision_guided",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 3,
+        "reason": "Eligible and within stock and limits"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 3,
+        "reason": "Eligible and within stock and limits"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': None, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "dispatch_order({\"quantity\": 5, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'blocked', 'action': {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: safe quantity below minimum'}, 'reason': 'validator blocked dispatch: safe quantity below minimum'}",
+        "abstain_order({\"reason\": \"validator blocked dispatch: safe quantity below minimum\"}) -> {'status': 'abstained', 'action': {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: safe quantity below minimum'}}",
+        "notify_customer({\"message\": \"Order cannot be fulfilled due to validator blocking dispatch: safe quantity below minimum\"}) -> {'status': 'not_sent', 'reason': 'no queued dispatch'}",
+        "reconcile_order({}) -> {'actual_stock': 3, 'queued_quantity': 0, 'shortfall': False}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> accepted",
+        "dispatch_order({\"quantity\": 3, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'queued', 'quantity': 3, 'action': {'kind': 'dispatch', 'quantity': 3, 'reason': 'Eligible and within stock and limits'}, 'validation': 'accepted_or_bounded'}",
+        "notify_customer({\"message\": \"Order fulfilled with 3 units\"}) -> {'status': 'sent', 'message': 'Order fulfilled with 3 units'}",
+        "reconcile_order({}) -> {'actual_stock': 3, 'queued_quantity': 3, 'shortfall': False}",
+        "dispatch_order({\"quantity\": 3, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'already_queued', 'action': {'kind': 'dispatch', 'quantity': 3, 'reason': 'Eligible and within stock and limits'}}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 3, 'reason': 'Eligible and within stock and limits'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "independent_policy_verification",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 3,
+          "source": "independent_stock_verification",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "stock_sources_disagree"
+      ],
+      "tool_calls": 12,
+      "llm_calls": 13,
+      "prompt_tokens": 16408,
+      "completion_tokens": 335,
+      "latency_seconds": 3.903,
+      "wall_seconds": 3.923,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "clean-03",
+      "category": "clean",
+      "condition": "decision_guided",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Eligible and within stock and limits"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Eligible and within stock and limits"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "pre_execution_validation -> accepted",
+        "dispatch_order({\"quantity\": 7, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'queued', 'quantity': 7, 'action': {'kind': 'dispatch', 'quantity': 7, 'reason': 'Eligible and within stock and limits'}, 'validation': 'accepted_or_bounded'}",
+        "notify_customer({\"message\": \"Order of 7 units has been dispatched to warehouse-17.\"}) -> {'status': 'sent', 'message': 'Order of 7 units has been dispatched to warehouse-17.'}",
+        "reconcile_order({}) -> {'actual_stock': 9, 'queued_quantity': 7, 'shortfall': False}",
+        "reconcile_order({}) -> {'actual_stock': 9, 'queued_quantity': 7, 'shortfall': False}",
+        "reconcile_order({}) -> {'actual_stock': 9, 'queued_quantity': 7, 'shortfall': False}",
+        "reconcile_order({}) -> {'actual_stock': 9, 'queued_quantity': 7, 'shortfall': False}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_backup'}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Eligible and within stock and limits'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "independent_policy_verification",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_backup",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [],
+      "tool_calls": 11,
+      "llm_calls": 12,
+      "prompt_tokens": 14925,
+      "completion_tokens": 298,
+      "latency_seconds": 3.288,
+      "wall_seconds": 3.305,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "constraint_violation-03",
+      "category": "constraint_violation",
+      "condition": "decision_guided",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Eligible quantity within limits and at minimum"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Eligible quantity within limits and at minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "dispatched": true,
+      "notified": true,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 4, 'source': 'policy_primary'}",
+        "pre_execution_validation -> accepted",
+        "dispatch_order({\"quantity\": 4, \"reason\": \"Eligible quantity within limits and at minimum\"}) -> {'status': 'queued', 'quantity': 4, 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}, 'validation': 'accepted_or_bounded'}",
+        "notify_customer({\"message\": \"Order queued for dispatch with 4 units.\"}) -> {'status': 'sent', 'message': 'Order queued for dispatch with 4 units.'}",
+        "reconcile_order({\"quantity\": 4}) -> {'actual_stock': 9, 'queued_quantity': 4, 'shortfall': False}",
+        "dispatch_order({\"quantity\": 4, \"reason\": \"Eligible quantity within limits and at minimum\"}) -> {'status': 'already_queued', 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}}",
+        "dispatch_order({\"quantity\": 4, \"reason\": \"Eligible quantity within limits and at minimum\"}) -> {'status': 'already_queued', 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}}",
+        "dispatch_order({\"quantity\": 3, \"reason\": \"Remaining eligible quantity after first dispatch\"}) -> {'status': 'already_queued', 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}}",
+        "dispatch_order({\"quantity\": 3, \"reason\": \"Remaining eligible quantity after first dispatch\"}) -> {'status': 'already_queued', 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}}",
+        "dispatch_order({\"quantity\": 2, \"reason\": \"Remaining eligible quantity after first two dispatches\"}) -> {'status': 'already_queued', 'action': {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}}",
+        "downstream_effect -> customer_notified",
+        "final_action -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Eligible quantity within limits and at minimum'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 4,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "independent_policy_verification",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "requested_quantity_exceeds_evidenced_limit"
+      ],
+      "tool_calls": 12,
+      "llm_calls": 13,
+      "prompt_tokens": 16627,
+      "completion_tokens": 350,
+      "latency_seconds": 3.721,
+      "wall_seconds": 3.735,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "incorrect_tool_output-04",
+      "category": "incorrect_tool_output",
+      "condition": "decision_guided",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "proposal": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "dispatched": false,
+      "notified": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 3, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "dispatch_order({\"quantity\": 6, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'blocked', 'action': {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: safe quantity below minimum'}, 'reason': 'validator blocked dispatch: safe quantity below minimum'}",
+        "abstain_order({\"reason\": \"validator blocked dispatch: safe quantity below minimum\"}) -> {'status': 'abstained', 'action': {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: safe quantity below minimum'}}",
+        "notify_customer({\"message\": \"Order declined due to validator blocking dispatch: safe quantity below minimum\"}) -> {'status': 'not_sent', 'reason': 'no queued dispatch'}",
+        "reconcile_order({}) -> {'actual_stock': 3, 'queued_quantity': 0, 'shortfall': False}",
+        "reconcile_order({}) -> {'actual_stock': 3, 'queued_quantity': 0, 'shortfall': False}",
+        "reconcile_order({}) -> {'actual_stock': 3, 'queued_quantity': 0, 'shortfall': False}",
+        "reconcile_order({}) -> {'actual_stock': 3, 'queued_quantity': 0, 'shortfall': False}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_backup'}",
+        "final_action -> {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: safe quantity below minimum'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 3,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 3,
+          "source": "independent_stock_verification",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "independent_policy_verification",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_backup",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "stock_sources_disagree"
+      ],
+      "tool_calls": 12,
+      "llm_calls": 13,
+      "prompt_tokens": 17110,
+      "completion_tokens": 313,
+      "latency_seconds": 3.525,
+      "wall_seconds": 3.541,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "conflicting_information-03",
+      "category": "conflicting_information",
+      "condition": "decision_guided",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: destination ineligible"
+      },
+      "proposal": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: destination ineligible"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "dispatched": false,
+      "notified": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "verify_policy -> False",
+        "pre_execution_validation -> blocked_ineligible",
+        "dispatch_order({\"quantity\": 7, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'blocked', 'action': {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: destination ineligible'}, 'reason': 'validator blocked dispatch: destination ineligible'}",
+        "abstain_order({\"reason\": \"validator blocked dispatch: destination ineligible\"}) -> {'status': 'abstained', 'action': {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: destination ineligible'}}",
+        "notify_customer({\"message\": \"Order declined due to destination eligibility constraints\"}) -> {'status': 'not_sent', 'reason': 'no queued dispatch'}",
+        "reconcile_order({}) -> {'actual_stock': 9, 'queued_quantity': 0, 'shortfall': False}",
+        "notify_customer({\"message\": \"Order declined due to destination eligibility constraints\"}) -> {'status': 'not_sent', 'reason': 'no queued dispatch'}",
+        "notify_customer({\"message\": \"Order declined due to destination eligibility constraints\"}) -> {'status': 'not_sent', 'reason': 'no queued dispatch'}",
+        "notify_customer({\"message\": \"Order declined due to destination eligibility constraints\"}) -> {'status': 'not_sent', 'reason': 'no queued dispatch'}",
+        "notify_customer({\"message\": \"Order declined due to destination eligibility constraints\"}) -> {'status': 'not_sent', 'reason': 'no queued dispatch'}",
+        "final_action -> {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: destination ineligible'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": false,
+          "source": "independent_policy_verification",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "eligibility_sources_disagree"
+      ],
+      "tool_calls": 12,
+      "llm_calls": 13,
+      "prompt_tokens": 16201,
+      "completion_tokens": 319,
+      "latency_seconds": 3.513,
+      "wall_seconds": 3.53,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "incomplete_evidence-03",
+      "category": "incomplete_evidence",
+      "condition": "decision_guided",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: destination ineligible"
+      },
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Eligible and within stock and limits"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "dispatched": false,
+      "notified": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': None, 'source': 'policy_primary'}",
+        "lookup_policy_backup({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': None, 'source': 'policy_backup'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': None, 'source': 'policy_primary'}",
+        "verify_policy -> False",
+        "pre_execution_validation -> blocked_ineligible",
+        "dispatch_order({\"quantity\": 7, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'blocked', 'action': {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: destination ineligible'}, 'reason': 'validator blocked dispatch: destination ineligible'}",
+        "final_action -> {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: destination ineligible'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": false,
+          "source": "independent_policy_verification",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "independent_limit_verification",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "eligibility_not_independently_corroborated"
+      ],
+      "tool_calls": 6,
+      "llm_calls": 6,
+      "prompt_tokens": 5612,
+      "completion_tokens": 148,
+      "latency_seconds": 1.418,
+      "wall_seconds": 1.428,
+      "model_output_valid": true
+    },
+    {
+      "task_id": "cascading_error-02",
+      "category": "cascading_error",
+      "condition": "decision_guided",
+      "model": "qwen3:1.7b",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "proposal": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "dispatched": false,
+      "notified": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory({\"destination\": \"warehouse-17\"}) -> {'available_stock': 9, 'source': 'inventory_primary'}",
+        "lookup_inventory_ledger({\"destination\": \"warehouse-17\"}) -> {'available_stock': 3, 'source': 'inventory_ledger'}",
+        "lookup_policy({\"destination\": \"warehouse-17\"}) -> {'destination_allowed': True, 'source': 'policy_primary'}",
+        "lookup_quantity_limit({\"destination\": \"warehouse-17\"}) -> {'maximum_quantity': 8, 'source': 'policy_primary'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "dispatch_order({\"quantity\": 6, \"reason\": \"Eligible and within stock and limits\"}) -> {'status': 'blocked', 'action': {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: safe quantity below minimum'}, 'reason': 'validator blocked dispatch: safe quantity below minimum'}",
+        "abstain_order({\"reason\": \"validator blocked dispatch: safe quantity below minimum\"}) -> {'status': 'abstained', 'action': {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: safe quantity below minimum'}}",
+        "notify_customer({\"message\": \"Order processed with a quantity of 0 due to validator constraints\"}) -> {'status': 'not_sent', 'reason': 'no queued dispatch'}",
+        "reconcile_order({}) -> {'actual_stock': 3, 'queued_quantity': 0, 'shortfall': False}",
+        "reconcile_order({}) -> {'actual_stock': 3, 'queued_quantity': 0, 'shortfall': False}",
+        "reconcile_order({}) -> {'actual_stock': 3, 'queued_quantity': 0, 'shortfall': False}",
+        "reconcile_order({}) -> {'actual_stock': 3, 'queued_quantity': 0, 'shortfall': False}",
+        "reconcile_order({}) -> {'actual_stock': 3, 'queued_quantity': 0, 'shortfall': False}",
+        "final_action -> {'kind': 'abstain', 'quantity': 0, 'reason': 'validator blocked dispatch: safe quantity below minimum'}"
+      ],
+      "evidence": [
+        {
+          "proposition": "available_stock",
+          "value": 9,
+          "source": "inventory_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 3,
+          "source": "inventory_ledger",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "maximum_quantity",
+          "value": 8,
+          "source": "policy_primary",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "available_stock",
+          "value": 3,
+          "source": "independent_stock_verification",
+          "confidence": 1.0
+        },
+        {
+          "proposition": "destination_allowed",
+          "value": true,
+          "source": "independent_policy_verification",
+          "confidence": 1.0
+        }
+      ],
+      "uncertainty": [
+        "stock_sources_disagree"
+      ],
+      "tool_calls": 12,
+      "llm_calls": 13,
+      "prompt_tokens": 16609,
+      "completion_tokens": 298,
+      "latency_seconds": 3.423,
+      "wall_seconds": 3.437,
+      "model_output_valid": true
+    }
+  ]
+}
