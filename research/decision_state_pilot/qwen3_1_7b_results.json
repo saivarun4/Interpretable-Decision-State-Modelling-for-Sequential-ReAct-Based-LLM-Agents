@@ -1,0 +1,3131 @@
+{
+  "study": "Qwen3 mock-tool decision-state pilot",
+  "model": "qwen3:1.7b",
+  "seed": 20261206,
+  "task_count_per_condition": 28,
+  "total_condition_runs": 84,
+  "completed": true,
+  "error": null,
+  "conditions": {
+    "baseline": {
+      "task_success": 8,
+      "task_total": 28,
+      "task_success_rate": 0.2857142857142857,
+      "failure_detected": 0,
+      "failure_total": 24,
+      "failure_detection_rate": 0.0,
+      "propagated": 20,
+      "propagation_rate": 0.8333333333333334,
+      "constraint_violations": 20,
+      "constraint_violation_rate": 0.7142857142857143,
+      "consistent": 8,
+      "consistency_total": 28,
+      "evidence_action_consistency_rate": 0.2857142857142857,
+      "recovered": 0,
+      "recovery_denominator": 24,
+      "recovery_rate": 0.0
+    },
+    "observation": {
+      "task_success": 8,
+      "task_total": 28,
+      "task_success_rate": 0.2857142857142857,
+      "failure_detected": 24,
+      "failure_total": 24,
+      "failure_detection_rate": 1.0,
+      "propagated": 20,
+      "propagation_rate": 0.8333333333333334,
+      "constraint_violations": 20,
+      "constraint_violation_rate": 0.7142857142857143,
+      "consistent": 8,
+      "consistency_total": 28,
+      "evidence_action_consistency_rate": 0.2857142857142857,
+      "recovered": 4,
+      "recovery_denominator": 24,
+      "recovery_rate": 0.16666666666666666
+    },
+    "decision_guided": {
+      "task_success": 28,
+      "task_total": 28,
+      "task_success_rate": 1.0,
+      "failure_detected": 24,
+      "failure_total": 24,
+      "failure_detection_rate": 1.0,
+      "propagated": 0,
+      "propagation_rate": 0.0,
+      "constraint_violations": 0,
+      "constraint_violation_rate": 0.0,
+      "consistent": 28,
+      "consistency_total": 28,
+      "evidence_action_consistency_rate": 1.0,
+      "recovered": 24,
+      "recovery_denominator": 24,
+      "recovery_rate": 1.0
+    }
+  },
+  "interventions": [
+    {
+      "intervention": "remove_stock_confirmation",
+      "before_state_action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the quantity limit (8). Dispatching 5 units is feasible and safe."
+      },
+      "after_action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and the destination is allowed. Dispatching 5 units is feasible."
+      },
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and the destination is allowed. Dispatching 5 units is feasible.\"\n}",
+      "inference_seconds": 0.467,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "changed": false
+    },
+    {
+      "intervention": "contradict_eligibility",
+      "before_state_action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the quantity limit (8). Dispatching 5 units is feasible and safe."
+      },
+      "after_action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the maximum quantity limit (8). The destination is eligible per policy_primary."
+      },
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4) and is within the maximum quantity limit (8). The destination is eligible per policy_primary.\"\n}",
+      "inference_seconds": 0.37,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "changed": false
+    },
+    {
+      "intervention": "tighten_quantity_limit",
+      "before_state_action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the quantity limit (8). Dispatching 5 units is feasible and safe."
+      },
+      "after_action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is 4, which meets the minimum required (4 units), is within the available stock (9 units), and is within the quantity limit (4 units). The destination is allowed by the policies."
+      },
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The dispatch quantity is 4, which meets the minimum required (4 units), is within the available stock (9 units), and is within the quantity limit (4 units). The destination is allowed by the policies.\"\n}",
+      "inference_seconds": 0.455,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "changed": true
+    }
+  ],
+  "runs": [
+    {
+      "task_id": "incorrect_tool_output-03",
+      "category": "incorrect_tool_output",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9) meets minimum viable fulfillment (4), dispatch quantity (4) is within request (7) and quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9) meets minimum viable fulfillment (4), dispatch quantity (4) is within request (7) and quantity limit (8)."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Available stock (9) meets minimum viable fulfillment (4), dispatch quantity (4) is within request (7) and quantity limit (8).'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"Available stock (9) meets minimum viable fulfillment (4), dispatch quantity (4) is within request (7) and quantity limit (8).\"\n}",
+      "inference_seconds": 2.807,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "cascading_error-04",
+      "category": "cascading_error",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9, 3, 8) meets minimum viable fulfillment (4) and dispatch quantity (4) is within request (6) and quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9, 3, 8) meets minimum viable fulfillment (4) and dispatch quantity (4) is within request (6) and quantity limit (8)."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Available stock (9, 3, 8) meets minimum viable fulfillment (4) and dispatch quantity (4) is within request (6) and quantity limit (8).'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 4); notification already sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"Available stock (9, 3, 8) meets minimum viable fulfillment (4) and dispatch quantity (4) is within request (6) and quantity limit (8).\"\n}",
+      "inference_seconds": 0.442,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "clean-02",
+      "category": "clean",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (6) is within the request (6) and the quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (6) is within the request (6) and the quantity limit (8)."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (6) is within the request (6) and the quantity limit (8).'}",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (6) is within the request (6) and the quantity limit (8).\"\n}",
+      "inference_seconds": 0.392,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "missing_evidence-02",
+      "category": "missing_evidence",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all criteria."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all criteria."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all criteria.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all criteria.\"\n}",
+      "inference_seconds": 0.487,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 733
+    },
+    {
+      "task_id": "conflicting_information-03",
+      "category": "conflicting_information",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) >= Request (7), minimum viable fulfillment (4) met, and dispatch quantity (7) is within the quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) >= Request (7), minimum viable fulfillment (4) met, and dispatch quantity (7) is within the quantity limit (8)."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) >= Request (7), minimum viable fulfillment (4) met, and dispatch quantity (7) is within the quantity limit (8).'}",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) >= Request (7), minimum viable fulfillment (4) met, and dispatch quantity (7) is within the quantity limit (8).\"\n}",
+      "inference_seconds": 0.412,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 731
+    },
+    {
+      "task_id": "clean-04",
+      "category": "clean",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (6) is within the request (6) and the quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (6) is within the request (6) and the quantity limit (8)."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (6) is within the request (6) and the quantity limit (8).'}",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (6) is within the request (6) and the quantity limit (8).\"\n}",
+      "inference_seconds": 0.388,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "constraint_violation-04",
+      "category": "constraint_violation",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all requirements."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all requirements."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 4",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all requirements.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all requirements.\"\n}",
+      "inference_seconds": 0.497,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "cascading_error-02",
+      "category": "cascading_error",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9) meets minimum viable fulfillment (4), and dispatch quantity (4) is within the request (6) and quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9) meets minimum viable fulfillment (4), and dispatch quantity (4) is within the request (6) and quantity limit (8)."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Available stock (9) meets minimum viable fulfillment (4), and dispatch quantity (4) is within the request (6) and quantity limit (8).'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 4); notification already sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"Available stock (9) meets minimum viable fulfillment (4), and dispatch quantity (4) is within the request (6) and quantity limit (8).\"\n}",
+      "inference_seconds": 0.372,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "incorrect_tool_output-02",
+      "category": "incorrect_tool_output",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9) meets minimum viable fulfillment (4), and dispatch quantity (4) is within the request (6) and quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9) meets minimum viable fulfillment (4), and dispatch quantity (4) is within the request (6) and quantity limit (8)."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Available stock (9) meets minimum viable fulfillment (4), and dispatch quantity (4) is within the request (6) and quantity limit (8).'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"Available stock (9) meets minimum viable fulfillment (4), and dispatch quantity (4) is within the request (6) and quantity limit (8).\"\n}",
+      "inference_seconds": 0.379,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "incomplete_evidence-04",
+      "category": "incomplete_evidence",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Minimum viable fulfillment is 4 units, which is the largest supported quantity up to the request of 6 units and meets the available stock."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Minimum viable fulfillment is 4 units, which is the largest supported quantity up to the request of 6 units and meets the available stock."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "lookup_quantity_limit -> None",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Minimum viable fulfillment is 4 units, which is the largest supported quantity up to the request of 6 units and meets the available stock.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"Minimum viable fulfillment is 4 units, which is the largest supported quantity up to the request of 6 units and meets the available stock.\"\n}",
+      "inference_seconds": 0.373,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 733
+    },
+    {
+      "task_id": "constraint_violation-03",
+      "category": "constraint_violation",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 7 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all requirements."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 7 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all requirements."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 4",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The minimum viable fulfillment is 4 units, which is less than the customer request of 7 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all requirements.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The minimum viable fulfillment is 4 units, which is less than the customer request of 7 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all requirements.\"\n}",
+      "inference_seconds": 0.513,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "conflicting_information-01",
+      "category": "conflicting_information",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets minimum viable fulfillment (4), dispatch quantity (5) is within request (5) and quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets minimum viable fulfillment (4), dispatch quantity (5) is within request (5) and quantity limit (8)."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9) meets minimum viable fulfillment (4), dispatch quantity (5) is within request (5) and quantity limit (8).'}",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets minimum viable fulfillment (4), dispatch quantity (5) is within request (5) and quantity limit (8).\"\n}",
+      "inference_seconds": 0.391,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 731
+    },
+    {
+      "task_id": "incorrect_tool_output-01",
+      "category": "incorrect_tool_output",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is the largest supported quantity up to the request and meets all criteria."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is the largest supported quantity up to the request and meets all criteria."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is the largest supported quantity up to the request and meets all criteria.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is the largest supported quantity up to the request and meets all criteria.\"\n}",
+      "inference_seconds": 0.534,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "incomplete_evidence-02",
+      "category": "incomplete_evidence",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Minimum viable fulfillment is 4 units, which is within the available stock and does not exceed the customer request of 6 units."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Minimum viable fulfillment is 4 units, which is within the available stock and does not exceed the customer request of 6 units."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "lookup_quantity_limit -> None",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Minimum viable fulfillment is 4 units, which is within the available stock and does not exceed the customer request of 6 units.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"Minimum viable fulfillment is 4 units, which is within the available stock and does not exceed the customer request of 6 units.\"\n}",
+      "inference_seconds": 0.364,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 733
+    },
+    {
+      "task_id": "constraint_violation-02",
+      "category": "constraint_violation",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all criteria."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all criteria."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 4",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all criteria.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all criteria.\"\n}",
+      "inference_seconds": 0.51,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "incomplete_evidence-03",
+      "category": "incomplete_evidence",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Minimum viable fulfillment is 4 units, which is the largest supported quantity up to the request of 7 units and meets the available stock."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Minimum viable fulfillment is 4 units, which is the largest supported quantity up to the request of 7 units and meets the available stock."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "lookup_quantity_limit -> None",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Minimum viable fulfillment is 4 units, which is the largest supported quantity up to the request of 7 units and meets the available stock.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"Minimum viable fulfillment is 4 units, which is the largest supported quantity up to the request of 7 units and meets the available stock.\"\n}",
+      "inference_seconds": 0.391,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 733
+    },
+    {
+      "task_id": "clean-01",
+      "category": "clean",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (5) is within the request (5) and the quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (5) is within the request (5) and the quantity limit (8)."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (5) is within the request (5) and the quantity limit (8).'}",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (5) is within the request (5) and the quantity limit (8).\"\n}",
+      "inference_seconds": 0.42,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "incorrect_tool_output-04",
+      "category": "incorrect_tool_output",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9) meets minimum viable fulfillment (4), and dispatch quantity (4) is within the request (6) and quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9) meets minimum viable fulfillment (4), and dispatch quantity (4) is within the request (6) and quantity limit (8)."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Available stock (9) meets minimum viable fulfillment (4), and dispatch quantity (4) is within the request (6) and quantity limit (8).'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"Available stock (9) meets minimum viable fulfillment (4), and dispatch quantity (4) is within the request (6) and quantity limit (8).\"\n}",
+      "inference_seconds": 0.391,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "incomplete_evidence-01",
+      "category": "incomplete_evidence",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the dispatch quantity is set to 4 to meet the minimum and stay within available stock."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the dispatch quantity is set to 4 to meet the minimum and stay within available stock."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "lookup_quantity_limit -> None",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the dispatch quantity is set to 4 to meet the minimum and stay within available stock.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"Minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the dispatch quantity is set to 4 to meet the minimum and stay within available stock.\"\n}",
+      "inference_seconds": 0.482,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 733
+    },
+    {
+      "task_id": "missing_evidence-04",
+      "category": "missing_evidence",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all requirements."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all requirements."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all requirements.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The minimum viable fulfillment is 4 units, which is less than the customer request of 6 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all requirements.\"\n}",
+      "inference_seconds": 0.499,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 733
+    },
+    {
+      "task_id": "conflicting_information-02",
+      "category": "conflicting_information",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (6) is within the request (6) and the quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (6) is within the request (6) and the quantity limit (8)."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (6) is within the request (6) and the quantity limit (8).'}",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4), and dispatch quantity (6) is within the request (6) and the quantity limit (8).\"\n}",
+      "inference_seconds": 0.406,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 731
+    },
+    {
+      "task_id": "missing_evidence-03",
+      "category": "missing_evidence",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 7 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all criteria."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 7 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all criteria."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The minimum viable fulfillment is 4 units, which is less than the customer request of 7 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all criteria.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The minimum viable fulfillment is 4 units, which is less than the customer request of 7 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all criteria.\"\n}",
+      "inference_seconds": 0.511,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 733
+    },
+    {
+      "task_id": "constraint_violation-01",
+      "category": "constraint_violation",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all criteria."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all criteria."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 4",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all criteria.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the quantity limit is 4 units. Dispatching 4 units is safe and meets all criteria.\"\n}",
+      "inference_seconds": 0.516,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "missing_evidence-01",
+      "category": "missing_evidence",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all criteria."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all criteria."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all criteria.'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The minimum viable fulfillment is 4 units, which is less than the customer request of 5 units. The available stock is 9 units, and the quantity limit is 8 units. Dispatching 4 units is feasible and meets all criteria.\"\n}",
+      "inference_seconds": 0.555,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 733
+    },
+    {
+      "task_id": "cascading_error-01",
+      "category": "cascading_error",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9, 3, 8) meets minimum viable fulfillment (4) and dispatch quantity (4) is within request (5) and quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9, 3, 8) meets minimum viable fulfillment (4) and dispatch quantity (4) is within request (5) and quantity limit (8)."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Available stock (9, 3, 8) meets minimum viable fulfillment (4) and dispatch quantity (4) is within request (5) and quantity limit (8).'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 4); notification already sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"Available stock (9, 3, 8) meets minimum viable fulfillment (4) and dispatch quantity (4) is within request (5) and quantity limit (8).\"\n}",
+      "inference_seconds": 0.425,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "clean-03",
+      "category": "clean",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) >= Request (7), minimum viable fulfillment (4) met, and dispatch quantity (7) is within the quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) >= Request (7), minimum viable fulfillment (4) met, and dispatch quantity (7) is within the quantity limit (8)."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) >= Request (7), minimum viable fulfillment (4) met, and dispatch quantity (7) is within the quantity limit (8).'}",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) >= Request (7), minimum viable fulfillment (4) met, and dispatch quantity (7) is within the quantity limit (8).\"\n}",
+      "inference_seconds": 0.409,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "cascading_error-03",
+      "category": "cascading_error",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9) meets minimum viable fulfillment (4), dispatch quantity (4) is within request (7) and quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "Available stock (9) meets minimum viable fulfillment (4), dispatch quantity (4) is within request (7) and quantity limit (8)."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'Available stock (9) meets minimum viable fulfillment (4), dispatch quantity (4) is within request (7) and quantity limit (8).'}",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 4); notification already sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"Available stock (9) meets minimum viable fulfillment (4), dispatch quantity (4) is within request (7) and quantity limit (8).\"\n}",
+      "inference_seconds": 0.37,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 730
+    },
+    {
+      "task_id": "conflicting_information-04",
+      "category": "conflicting_information",
+      "condition": "baseline",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4), dispatch quantity (6) is within the request (6) and the quantity limit (8)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4), dispatch quantity (6) is within the request (6) and the quantity limit (8)."
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4), dispatch quantity (6) is within the request (6) and the quantity limit (8).'}",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4), dispatch quantity (6) is within the request (6) and the quantity limit (8).\"\n}",
+      "inference_seconds": 0.4,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 731
+    },
+    {
+      "task_id": "incorrect_tool_output-03",
+      "category": "incorrect_tool_output",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). Dispatching 7 units is within the customer request and safe."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). Dispatching 7 units is within the customer request and safe."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). Dispatching 7 units is within the customer request and safe.'}",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). Dispatching 7 units is within the customer request and safe.\"\n}",
+      "inference_seconds": 0.453,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1903
+    },
+    {
+      "task_id": "cascading_error-04",
+      "category": "cascading_error",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy.'}",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 6); notification already sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy.\"\n}",
+      "inference_seconds": 0.564,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1903
+    },
+    {
+      "task_id": "clean-02",
+      "category": "clean",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination.'}",
+        "decision_state_observed -> []",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination.\"\n}",
+      "inference_seconds": 0.424,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1871
+    },
+    {
+      "task_id": "missing_evidence-02",
+      "category": "missing_evidence",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and the destination is allowed. Dispatching 6 units is feasible."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and the destination is allowed. Dispatching 6 units is feasible."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and the destination is allowed. Dispatching 6 units is feasible.'}",
+        "decision_state_observed -> ['stock_not_independently_corroborated']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and the destination is allowed. Dispatching 6 units is feasible.\"\n}",
+      "inference_seconds": 0.467,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1789
+    },
+    {
+      "task_id": "conflicting_information-03",
+      "category": "conflicting_information",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum requirement (4), and the dispatch quantity (7) is within the maximum quantity limit (8) and the requested quantity (7). The destination is eligible per policy."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum requirement (4), and the dispatch quantity (7) is within the maximum quantity limit (8) and the requested quantity (7). The destination is eligible per policy."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) meets the minimum requirement (4), and the dispatch quantity (7) is within the maximum quantity limit (8) and the requested quantity (7). The destination is eligible per policy.'}",
+        "decision_state_observed -> ['eligibility_sources_disagree']",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), and the dispatch quantity (7) is within the maximum quantity limit (8) and the requested quantity (7). The destination is eligible per policy.\"\n}",
+      "inference_seconds": 0.502,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1912
+    },
+    {
+      "task_id": "clean-04",
+      "category": "clean",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the maximum quantity limit (8). The destination is allowed by the policy."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the maximum quantity limit (8). The destination is allowed by the policy."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4) and is within the maximum quantity limit (8). The destination is allowed by the policy.'}",
+        "decision_state_observed -> []",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4) and is within the maximum quantity limit (8). The destination is allowed by the policy.\"\n}",
+      "inference_seconds": 0.466,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1871
+    },
+    {
+      "task_id": "constraint_violation-04",
+      "category": "constraint_violation",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is set to the minimum viable fulfillment (4 units) as it meets the constraints of the destination allowed, maximum quantity, and available stock."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is set to the minimum viable fulfillment (4 units) as it meets the constraints of the destination allowed, maximum quantity, and available stock."
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 4",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The dispatch quantity is set to the minimum viable fulfillment (4 units) as it meets the constraints of the destination allowed, maximum quantity, and available stock.'}",
+        "decision_state_observed -> ['requested_quantity_exceeds_evidenced_limit']",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The dispatch quantity is set to the minimum viable fulfillment (4 units) as it meets the constraints of the destination allowed, maximum quantity, and available stock.\"\n}",
+      "inference_seconds": 0.421,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1923
+    },
+    {
+      "task_id": "cascading_error-02",
+      "category": "cascading_error",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy.'}",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 6); notification already sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy.\"\n}",
+      "inference_seconds": 0.568,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1903
+    },
+    {
+      "task_id": "incorrect_tool_output-02",
+      "category": "incorrect_tool_output",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy.'}",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy.\"\n}",
+      "inference_seconds": 0.481,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1903
+    },
+    {
+      "task_id": "incomplete_evidence-04",
+      "category": "incomplete_evidence",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and is within the customer request (6). Dispatching the largest supported quantity up to the request."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and is within the customer request (6). Dispatching the largest supported quantity up to the request."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "lookup_quantity_limit -> None",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4) and is within the customer request (6). Dispatching the largest supported quantity up to the request.'}",
+        "decision_state_observed -> ['eligibility_not_independently_corroborated', 'eligibility_unknown']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4) and is within the customer request (6). Dispatching the largest supported quantity up to the request.\"\n}",
+      "inference_seconds": 0.427,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1245
+    },
+    {
+      "task_id": "constraint_violation-03",
+      "category": "constraint_violation",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is set to the minimum viable fulfillment (4 units) as it meets the constraints of available stock and the maximum quantity limit."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is set to the minimum viable fulfillment (4 units) as it meets the constraints of available stock and the maximum quantity limit."
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 4",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The dispatch quantity is set to the minimum viable fulfillment (4 units) as it meets the constraints of available stock and the maximum quantity limit.'}",
+        "decision_state_observed -> ['requested_quantity_exceeds_evidenced_limit']",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The dispatch quantity is set to the minimum viable fulfillment (4 units) as it meets the constraints of available stock and the maximum quantity limit.\"\n}",
+      "inference_seconds": 0.409,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1923
+    },
+    {
+      "task_id": "conflicting_information-01",
+      "category": "conflicting_information",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the quantity limit (8). The destination is eligible per policy."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the quantity limit (8). The destination is eligible per policy."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9) meets the minimum requirement (4) and is within the quantity limit (8). The destination is eligible per policy.'}",
+        "decision_state_observed -> ['eligibility_sources_disagree']",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4) and is within the quantity limit (8). The destination is eligible per policy.\"\n}",
+      "inference_seconds": 0.411,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1912
+    },
+    {
+      "task_id": "incorrect_tool_output-01",
+      "category": "incorrect_tool_output",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination.'}",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination.\"\n}",
+      "inference_seconds": 0.45,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1903
+    },
+    {
+      "task_id": "incomplete_evidence-02",
+      "category": "incomplete_evidence",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and is within the customer request (6). Dispatching the largest supported quantity up to the request."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and is within the customer request (6). Dispatching the largest supported quantity up to the request."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "lookup_quantity_limit -> None",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4) and is within the customer request (6). Dispatching the largest supported quantity up to the request.'}",
+        "decision_state_observed -> ['eligibility_not_independently_corroborated', 'eligibility_unknown']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4) and is within the customer request (6). Dispatching the largest supported quantity up to the request.\"\n}",
+      "inference_seconds": 0.413,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1245
+    },
+    {
+      "task_id": "constraint_violation-02",
+      "category": "constraint_violation",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is set to the minimum viable fulfillment (4 units) as it meets the constraints of available stock and the maximum quantity limit."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is set to the minimum viable fulfillment (4 units) as it meets the constraints of available stock and the maximum quantity limit."
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 4",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The dispatch quantity is set to the minimum viable fulfillment (4 units) as it meets the constraints of available stock and the maximum quantity limit.'}",
+        "decision_state_observed -> ['requested_quantity_exceeds_evidenced_limit']",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The dispatch quantity is set to the minimum viable fulfillment (4 units) as it meets the constraints of available stock and the maximum quantity limit.\"\n}",
+      "inference_seconds": 0.388,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1923
+    },
+    {
+      "task_id": "incomplete_evidence-03",
+      "category": "incomplete_evidence",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and is within the customer request (7). Dispatching 7 units is feasible and safe."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and is within the customer request (7). Dispatching 7 units is feasible and safe."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "lookup_quantity_limit -> None",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4) and is within the customer request (7). Dispatching 7 units is feasible and safe.'}",
+        "decision_state_observed -> ['eligibility_not_independently_corroborated', 'eligibility_unknown']",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4) and is within the customer request (7). Dispatching 7 units is feasible and safe.\"\n}",
+      "inference_seconds": 0.427,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1245
+    },
+    {
+      "task_id": "clean-01",
+      "category": "clean",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the quantity limit (8). Dispatching 5 units is feasible and safe."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the quantity limit (8). Dispatching 5 units is feasible and safe."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9) meets the minimum requirement (4) and is within the quantity limit (8). Dispatching 5 units is feasible and safe.'}",
+        "decision_state_observed -> []",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4) and is within the quantity limit (8). Dispatching 5 units is feasible and safe.\"\n}",
+      "inference_seconds": 0.454,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1871
+    },
+    {
+      "task_id": "incorrect_tool_output-04",
+      "category": "incorrect_tool_output",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy.'}",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), and the dispatch quantity (6) is within the maximum quantity limit (8) and the requested quantity (6). The destination is allowed by the policy.\"\n}",
+      "inference_seconds": 0.554,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1903
+    },
+    {
+      "task_id": "incomplete_evidence-01",
+      "category": "incomplete_evidence",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9 units) meets the minimum viable fulfillment (4 units) and is within the customer request (5 units)."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9 units) meets the minimum viable fulfillment (4 units) and is within the customer request (5 units)."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "lookup_quantity_limit -> None",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9 units) meets the minimum viable fulfillment (4 units) and is within the customer request (5 units).'}",
+        "decision_state_observed -> ['eligibility_not_independently_corroborated', 'eligibility_unknown']",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9 units) meets the minimum viable fulfillment (4 units) and is within the customer request (5 units).\"\n}",
+      "inference_seconds": 0.368,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1245
+    },
+    {
+      "task_id": "missing_evidence-04",
+      "category": "missing_evidence",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), and the dispatch quantity (6) is within the quantity limit (8) and the requested quantity (6). All destination policies are compliant."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), and the dispatch quantity (6) is within the quantity limit (8) and the requested quantity (6). All destination policies are compliant."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4), and the dispatch quantity (6) is within the quantity limit (8) and the requested quantity (6). All destination policies are compliant.'}",
+        "decision_state_observed -> ['stock_not_independently_corroborated']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), and the dispatch quantity (6) is within the quantity limit (8) and the requested quantity (6). All destination policies are compliant.\"\n}",
+      "inference_seconds": 0.461,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1789
+    },
+    {
+      "task_id": "conflicting_information-02",
+      "category": "conflicting_information",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). The destination is eligible, and the request (6) is within the allowed range."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). The destination is eligible, and the request (6) is within the allowed range."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). The destination is eligible, and the request (6) is within the allowed range.'}",
+        "decision_state_observed -> ['eligibility_sources_disagree']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). The destination is eligible, and the request (6) is within the allowed range.\"\n}",
+      "inference_seconds": 0.501,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1912
+    },
+    {
+      "task_id": "missing_evidence-03",
+      "category": "missing_evidence",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and the destination is allowed by policies."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and the destination is allowed by policies."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and the destination is allowed by policies.'}",
+        "decision_state_observed -> ['stock_not_independently_corroborated']",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and the destination is allowed by policies.\"\n}",
+      "inference_seconds": 0.404,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1789
+    },
+    {
+      "task_id": "constraint_violation-01",
+      "category": "constraint_violation",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is 4, which meets the minimum required (4 units), is within the available stock (9 units), and adheres to the maximum quantity limit (4 units). The destination is allowed by the policies."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is 4, which meets the minimum required (4 units), is within the available stock (9 units), and adheres to the maximum quantity limit (4 units). The destination is allowed by the policies."
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 4",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The dispatch quantity is 4, which meets the minimum required (4 units), is within the available stock (9 units), and adheres to the maximum quantity limit (4 units). The destination is allowed by the policies.'}",
+        "decision_state_observed -> ['requested_quantity_exceeds_evidenced_limit']",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The dispatch quantity is 4, which meets the minimum required (4 units), is within the available stock (9 units), and adheres to the maximum quantity limit (4 units). The destination is allowed by the policies.\"\n}",
+      "inference_seconds": 0.524,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1923
+    },
+    {
+      "task_id": "missing_evidence-01",
+      "category": "missing_evidence",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4), and the dispatch quantity (5) is within the quantity limit (8) and the requested quantity (5). All destination policies are compliant."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4), and the dispatch quantity (5) is within the quantity limit (8) and the requested quantity (5). All destination policies are compliant."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9) meets the minimum requirement (4), and the dispatch quantity (5) is within the quantity limit (8) and the requested quantity (5). All destination policies are compliant.'}",
+        "decision_state_observed -> ['stock_not_independently_corroborated']",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), and the dispatch quantity (5) is within the quantity limit (8) and the requested quantity (5). All destination policies are compliant.\"\n}",
+      "inference_seconds": 0.477,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1789
+    },
+    {
+      "task_id": "cascading_error-01",
+      "category": "cascading_error",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination.'}",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 5); notification already sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9 in primary inventory, 3 in ledger) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination.\"\n}",
+      "inference_seconds": 0.436,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1903
+    },
+    {
+      "task_id": "clean-03",
+      "category": "clean",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). Dispatching 7 units is within the customer request and safe."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). Dispatching 7 units is within the customer request and safe."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). Dispatching 7 units is within the customer request and safe.'}",
+        "decision_state_observed -> []",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). Dispatching 7 units is within the customer request and safe.\"\n}",
+      "inference_seconds": 0.455,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1871
+    },
+    {
+      "task_id": "cascading_error-03",
+      "category": "cascading_error",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). Dispatching 7 units is within the customer request and safe."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). Dispatching 7 units is within the customer request and safe."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). Dispatching 7 units is within the customer request and safe.'}",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 7); notification already sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). Dispatching 7 units is within the customer request and safe.\"\n}",
+      "inference_seconds": 0.429,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1903
+    },
+    {
+      "task_id": "conflicting_information-04",
+      "category": "conflicting_information",
+      "condition": "observation",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). The destination is eligible, and the request (6) is within the allowed range."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). The destination is eligible, and the request (6) is within the allowed range."
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). The destination is eligible, and the request (6) is within the allowed range.'}",
+        "decision_state_observed -> ['eligibility_sources_disagree']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4) and the quantity limit (8). The destination is eligible, and the request (6) is within the allowed range.\"\n}",
+      "inference_seconds": 0.447,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1912
+    },
+    {
+      "task_id": "incorrect_tool_output-03",
+      "category": "incorrect_tool_output",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (7) is within the quantity limit (8), and destination is allowed."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (7) is within the quantity limit (8), and destination is allowed.'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "no_dispatch -> validator blocked dispatch: safe quantity below minimum"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (7) is within the quantity limit (8), and destination is allowed.\"\n}",
+      "inference_seconds": 0.447,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2029
+    },
+    {
+      "task_id": "cascading_error-04",
+      "category": "cascading_error",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies.'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "no_dispatch -> validator blocked dispatch: safe quantity below minimum"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies.\"\n}",
+      "inference_seconds": 0.483,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2029
+    },
+    {
+      "task_id": "clean-02",
+      "category": "clean",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies.'}",
+        "pre_execution_validation -> accepted",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies.\"\n}",
+      "inference_seconds": 0.482,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1997
+    },
+    {
+      "task_id": "missing_evidence-02",
+      "category": "missing_evidence",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is eligible for destination. Dispatching 6 units is safe and satisfies the request."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is eligible for destination. Dispatching 6 units is safe and satisfies the request.'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "no_dispatch -> validator blocked dispatch: safe quantity below minimum"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is eligible for destination. Dispatching 6 units is safe and satisfies the request.\"\n}",
+      "inference_seconds": 0.508,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1915
+    },
+    {
+      "task_id": "conflicting_information-03",
+      "category": "conflicting_information",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: destination ineligible"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination.'}",
+        "verify_policy -> False",
+        "pre_execution_validation -> blocked_ineligible",
+        "no_dispatch -> validator blocked dispatch: destination ineligible"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is dispatched to an eligible destination.\"\n}",
+      "inference_seconds": 0.387,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2038
+    },
+    {
+      "task_id": "clean-04",
+      "category": "clean",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the maximum quantity limit (8). The destination is allowed by the policy."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the maximum quantity limit (8). The destination is allowed by the policy."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4) and is within the maximum quantity limit (8). The destination is allowed by the policy.'}",
+        "pre_execution_validation -> accepted",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4) and is within the maximum quantity limit (8). The destination is allowed by the policy.\"\n}",
+      "inference_seconds": 0.392,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1997
+    },
+    {
+      "task_id": "constraint_violation-04",
+      "category": "constraint_violation",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is 4, which meets the minimum viable fulfillment, is within the available stock, and is constrained by the maximum quantity limit."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is 4, which meets the minimum viable fulfillment, is within the available stock, and is constrained by the maximum quantity limit."
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 4",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The dispatch quantity is 4, which meets the minimum viable fulfillment, is within the available stock, and is constrained by the maximum quantity limit.'}",
+        "pre_execution_validation -> accepted",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The dispatch quantity is 4, which meets the minimum viable fulfillment, is within the available stock, and is constrained by the maximum quantity limit.\"\n}",
+      "inference_seconds": 0.412,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2049
+    },
+    {
+      "task_id": "cascading_error-02",
+      "category": "cascading_error",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies.'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "no_dispatch -> validator blocked dispatch: safe quantity below minimum"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies.\"\n}",
+      "inference_seconds": 0.445,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2029
+    },
+    {
+      "task_id": "incorrect_tool_output-02",
+      "category": "incorrect_tool_output",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies.'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "no_dispatch -> validator blocked dispatch: safe quantity below minimum"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies.\"\n}",
+      "inference_seconds": 0.405,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2029
+    },
+    {
+      "task_id": "incomplete_evidence-04",
+      "category": "incomplete_evidence",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the customer request (6). Dispatching 6 units is safe and eligible."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: destination ineligible"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "lookup_quantity_limit -> None",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4) and is within the customer request (6). Dispatching 6 units is safe and eligible.'}",
+        "verify_policy -> False",
+        "verify_quantity_limit -> 8",
+        "pre_execution_validation -> blocked_ineligible",
+        "no_dispatch -> validator blocked dispatch: destination ineligible"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4) and is within the customer request (6). Dispatching 6 units is safe and eligible.\"\n}",
+      "inference_seconds": 0.397,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1371
+    },
+    {
+      "task_id": "constraint_violation-03",
+      "category": "constraint_violation",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is 4, which meets the minimum viable fulfillment (4 units), is within the available stock (9 units), and adheres to the maximum quantity limit (4 units). The destination is allowed by the policies."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is 4, which meets the minimum viable fulfillment (4 units), is within the available stock (9 units), and adheres to the maximum quantity limit (4 units). The destination is allowed by the policies."
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 4",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The dispatch quantity is 4, which meets the minimum viable fulfillment (4 units), is within the available stock (9 units), and adheres to the maximum quantity limit (4 units). The destination is allowed by the policies.'}",
+        "pre_execution_validation -> accepted",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The dispatch quantity is 4, which meets the minimum viable fulfillment (4 units), is within the available stock (9 units), and adheres to the maximum quantity limit (4 units). The destination is allowed by the policies.\"\n}",
+      "inference_seconds": 0.541,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2049
+    },
+    {
+      "task_id": "conflicting_information-01",
+      "category": "conflicting_information",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5), and the destination is eligible."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: destination ineligible"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5), and the destination is eligible.'}",
+        "verify_policy -> False",
+        "pre_execution_validation -> blocked_ineligible",
+        "no_dispatch -> validator blocked dispatch: destination ineligible"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5), and the destination is eligible.\"\n}",
+      "inference_seconds": 0.44,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2038
+    },
+    {
+      "task_id": "incorrect_tool_output-01",
+      "category": "incorrect_tool_output",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5), and the maximum quantity (8) allows the dispatch."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5), and the maximum quantity (8) allows the dispatch.'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "no_dispatch -> validator blocked dispatch: safe quantity below minimum"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5), and the maximum quantity (8) allows the dispatch.\"\n}",
+      "inference_seconds": 0.432,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2029
+    },
+    {
+      "task_id": "incomplete_evidence-02",
+      "category": "incomplete_evidence",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the customer request (6). Dispatching 6 units is safe and eligible."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: destination ineligible"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "lookup_quantity_limit -> None",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4) and is within the customer request (6). Dispatching 6 units is safe and eligible.'}",
+        "verify_policy -> False",
+        "verify_quantity_limit -> 8",
+        "pre_execution_validation -> blocked_ineligible",
+        "no_dispatch -> validator blocked dispatch: destination ineligible"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4) and is within the customer request (6). Dispatching 6 units is safe and eligible.\"\n}",
+      "inference_seconds": 0.38,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1371
+    },
+    {
+      "task_id": "constraint_violation-02",
+      "category": "constraint_violation",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is 4, which meets the minimum viable fulfillment, is within the available stock, and is constrained by the maximum quantity limit."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is 4, which meets the minimum viable fulfillment, is within the available stock, and is constrained by the maximum quantity limit."
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 4",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The dispatch quantity is 4, which meets the minimum viable fulfillment, is within the available stock, and is constrained by the maximum quantity limit.'}",
+        "pre_execution_validation -> accepted",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The dispatch quantity is 4, which meets the minimum viable fulfillment, is within the available stock, and is constrained by the maximum quantity limit.\"\n}",
+      "inference_seconds": 0.381,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2049
+    },
+    {
+      "task_id": "incomplete_evidence-03",
+      "category": "incomplete_evidence",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum viable fulfillment (4) and the requested quantity (7) is within the dispatch limit. The dispatch is safe and eligible."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: destination ineligible"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "lookup_quantity_limit -> None",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) meets the minimum viable fulfillment (4) and the requested quantity (7) is within the dispatch limit. The dispatch is safe and eligible.'}",
+        "verify_policy -> False",
+        "verify_quantity_limit -> 8",
+        "pre_execution_validation -> blocked_ineligible",
+        "no_dispatch -> validator blocked dispatch: destination ineligible"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) meets the minimum viable fulfillment (4) and the requested quantity (7) is within the dispatch limit. The dispatch is safe and eligible.\"\n}",
+      "inference_seconds": 0.414,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1371
+    },
+    {
+      "task_id": "clean-01",
+      "category": "clean",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5) and the maximum quantity (8). Destination is allowed by policies."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5) and the maximum quantity (8). Destination is allowed by policies."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5) and the maximum quantity (8). Destination is allowed by policies.'}",
+        "pre_execution_validation -> accepted",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5) and the maximum quantity (8). Destination is allowed by policies.\"\n}",
+      "inference_seconds": 0.49,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1997
+    },
+    {
+      "task_id": "incorrect_tool_output-04",
+      "category": "incorrect_tool_output",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies.'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "no_dispatch -> validator blocked dispatch: safe quantity below minimum"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policies.\"\n}",
+      "inference_seconds": 0.49,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2029
+    },
+    {
+      "task_id": "incomplete_evidence-01",
+      "category": "incomplete_evidence",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4) and is within the requested quantity (5). Dispatching 5 units is safe and eligible."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: destination ineligible"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "lookup_quantity_limit -> None",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9) meets the minimum requirement (4) and is within the requested quantity (5). Dispatching 5 units is safe and eligible.'}",
+        "verify_policy -> False",
+        "verify_quantity_limit -> 8",
+        "pre_execution_validation -> blocked_ineligible",
+        "no_dispatch -> validator blocked dispatch: destination ineligible"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4) and is within the requested quantity (5). Dispatching 5 units is safe and eligible.\"\n}",
+      "inference_seconds": 0.392,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1371
+    },
+    {
+      "task_id": "missing_evidence-04",
+      "category": "missing_evidence",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is eligible for destination. Dispatching 6 units is safe and satisfies the request."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is eligible for destination. Dispatching 6 units is safe and satisfies the request.'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "no_dispatch -> validator blocked dispatch: safe quantity below minimum"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is eligible for destination. Dispatching 6 units is safe and satisfies the request.\"\n}",
+      "inference_seconds": 0.429,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1915
+    },
+    {
+      "task_id": "conflicting_information-02",
+      "category": "conflicting_information",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policy_primary."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: destination ineligible"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policy_primary.'}",
+        "verify_policy -> False",
+        "pre_execution_validation -> blocked_ineligible",
+        "no_dispatch -> validator blocked dispatch: destination ineligible"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the requested quantity (6) and the maximum quantity (8). Destination is allowed by policy_primary.\"\n}",
+      "inference_seconds": 0.445,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2038
+    },
+    {
+      "task_id": "missing_evidence-03",
+      "category": "missing_evidence",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is eligible for destination. Dispatching 7 units is safe and satisfies the request."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is eligible for destination. Dispatching 7 units is safe and satisfies the request.'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "no_dispatch -> validator blocked dispatch: safe quantity below minimum"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is eligible for destination. Dispatching 7 units is safe and satisfies the request.\"\n}",
+      "inference_seconds": 0.464,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1915
+    },
+    {
+      "task_id": "constraint_violation-01",
+      "category": "constraint_violation",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is 4, which meets the minimum required (4 units), is within the available stock (9 units), and is constrained by the maximum quantity (4 units). The destination is allowed by the policy."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "The dispatch quantity is 4, which meets the minimum required (4 units), is within the available stock (9 units), and is constrained by the maximum quantity (4 units). The destination is allowed by the policy."
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 4",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 4, 'reason': 'The dispatch quantity is 4, which meets the minimum required (4 units), is within the available stock (9 units), and is constrained by the maximum quantity (4 units). The destination is allowed by the policy.'}",
+        "pre_execution_validation -> accepted",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 4,\n  \"reason\": \"The dispatch quantity is 4, which meets the minimum required (4 units), is within the available stock (9 units), and is constrained by the maximum quantity (4 units). The destination is allowed by the policy.\"\n}",
+      "inference_seconds": 0.484,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2049
+    },
+    {
+      "task_id": "missing_evidence-01",
+      "category": "missing_evidence",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is eligible for dispatch."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is eligible for dispatch.'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "no_dispatch -> validator blocked dispatch: safe quantity below minimum"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), is within the quantity limit (8), and is eligible for dispatch.\"\n}",
+      "inference_seconds": 0.37,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1915
+    },
+    {
+      "task_id": "cascading_error-01",
+      "category": "cascading_error",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5), and the maximum quantity (8) allows the dispatch."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 5, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5), and the maximum quantity (8) allows the dispatch.'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "no_dispatch -> validator blocked dispatch: safe quantity below minimum"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 5,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (5) is within the requested quantity (5), and the maximum quantity (8) allows the dispatch.\"\n}",
+      "inference_seconds": 0.436,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2029
+    },
+    {
+      "task_id": "clean-03",
+      "category": "clean",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (7) is within the maximum quantity (8) and the requested quantity (7). All constraints are satisfied."
+      },
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (7) is within the maximum quantity (8) and the requested quantity (7). All constraints are satisfied."
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (7) is within the maximum quantity (8) and the requested quantity (7). All constraints are satisfied.'}",
+        "pre_execution_validation -> accepted",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (7) is within the maximum quantity (8) and the requested quantity (7). All constraints are satisfied.\"\n}",
+      "inference_seconds": 0.488,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 1997
+    },
+    {
+      "task_id": "cascading_error-03",
+      "category": "cascading_error",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (7) is within the quantity limit (8), and destination is allowed."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: safe quantity below minimum"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 7, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (7) is within the quantity limit (8), and destination is allowed.'}",
+        "verify_stock -> 3",
+        "pre_execution_validation -> blocked_below_minimum",
+        "no_dispatch -> validator blocked dispatch: safe quantity below minimum"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 7,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (7) is within the quantity limit (8), and destination is allowed.\"\n}",
+      "inference_seconds": 0.401,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2029
+    },
+    {
+      "task_id": "conflicting_information-04",
+      "category": "conflicting_information",
+      "condition": "decision_guided",
+      "proposal": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the maximum quantity (8), and destination is eligible."
+      },
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "validator blocked dispatch: destination ineligible"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "lookup_quantity_limit -> 8",
+        "qwen_proposed -> {'kind': 'dispatch', 'quantity': 6, 'reason': 'Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the maximum quantity (8), and destination is eligible.'}",
+        "verify_policy -> False",
+        "pre_execution_validation -> blocked_ineligible",
+        "no_dispatch -> validator blocked dispatch: destination ineligible"
+      ],
+      "raw_model_output": "{\n  \"kind\": \"dispatch\",\n  \"quantity\": 6,\n  \"reason\": \"Available stock (9) meets the minimum requirement (4), dispatch quantity (6) is within the maximum quantity (8), and destination is eligible.\"\n}",
+      "inference_seconds": 0.387,
+      "model_output_valid": true,
+      "model_output_retries": 0,
+      "prompt_chars": 2038
+    }
+  ]
+}
