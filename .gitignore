@@ -1,0 +1,11 @@
+*.csv
+!research/decision_state_pilot/*.csv
+*.xlsx
+*.ipynb
+__pycache__/
+*.py[cod]
+/outputs/
+/profile-deliverables/
+/_sheetbuild/
+Thumbs.db
+.DS_Store
