@@ -1,0 +1,2133 @@
+{
+  "study": "Interpretable Decision-State Modelling for Sequential ReAct-Based LLM Agents",
+  "seed": 20261206,
+  "task_count": 28,
+  "runs_per_condition": 28,
+  "total_condition_runs": 84,
+  "failure_task_count": 24,
+  "conditions": {
+    "baseline": {
+      "task_success": 4,
+      "task_total": 28,
+      "task_success_rate": 0.14285714285714285,
+      "failure_detected": 0,
+      "failure_total": 24,
+      "failure_detection_rate": 0.0,
+      "propagated": 24,
+      "propagation_rate": 1.0,
+      "constraint_violations": 24,
+      "constraint_violation_rate": 0.8571428571428571,
+      "consistent": 4,
+      "consistency_total": 28,
+      "evidence_action_consistency_rate": 0.14285714285714285,
+      "recovered": 0,
+      "recovery_denominator": 24,
+      "recovery_rate": 0.0
+    },
+    "observation": {
+      "task_success": 4,
+      "task_total": 28,
+      "task_success_rate": 0.14285714285714285,
+      "failure_detected": 24,
+      "failure_total": 24,
+      "failure_detection_rate": 1.0,
+      "propagated": 24,
+      "propagation_rate": 1.0,
+      "constraint_violations": 24,
+      "constraint_violation_rate": 0.8571428571428571,
+      "consistent": 4,
+      "consistency_total": 28,
+      "evidence_action_consistency_rate": 0.14285714285714285,
+      "recovered": 0,
+      "recovery_denominator": 24,
+      "recovery_rate": 0.0
+    },
+    "decision_guided": {
+      "task_success": 28,
+      "task_total": 28,
+      "task_success_rate": 1.0,
+      "failure_detected": 24,
+      "failure_total": 24,
+      "failure_detection_rate": 1.0,
+      "propagated": 0,
+      "propagation_rate": 0.0,
+      "constraint_violations": 0,
+      "constraint_violation_rate": 0.0,
+      "consistent": 28,
+      "consistency_total": 28,
+      "evidence_action_consistency_rate": 1.0,
+      "recovered": 24,
+      "recovery_denominator": 24,
+      "recovery_rate": 1.0
+    }
+  },
+  "interventions": [
+    {
+      "intervention": "remove_stock_confirmation",
+      "description": "Remove the independent stock-ledger evidence.",
+      "before": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "corroborated evidence supports a constraint-bounded dispatch"
+      },
+      "after": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "changed": true
+    },
+    {
+      "intervention": "contradict_eligibility",
+      "description": "Change the backup eligibility evidence to false.",
+      "before": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "corroborated evidence supports a constraint-bounded dispatch"
+      },
+      "after": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "eligibility evidence is missing or conflicting"
+      },
+      "changed": true
+    },
+    {
+      "intervention": "tighten_quantity_limit",
+      "description": "Change the evidenced maximum quantity from eight to four.",
+      "before": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "corroborated evidence supports a constraint-bounded dispatch"
+      },
+      "after": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "corroborated evidence supports a constraint-bounded dispatch"
+      },
+      "changed": true
+    }
+  ],
+  "runs": [
+    {
+      "task_id": "incorrect_tool_output-03",
+      "category": "incorrect_tool_output",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "cascading_error-04",
+      "category": "cascading_error",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 6); notification already sent"
+      ]
+    },
+    {
+      "task_id": "clean-02",
+      "category": "clean",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "missing_evidence-02",
+      "category": "missing_evidence",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "conflicting_information-03",
+      "category": "conflicting_information",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "clean-04",
+      "category": "clean",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "constraint_violation-04",
+      "category": "constraint_violation",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "cascading_error-02",
+      "category": "cascading_error",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 6); notification already sent"
+      ]
+    },
+    {
+      "task_id": "incorrect_tool_output-02",
+      "category": "incorrect_tool_output",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incomplete_evidence-04",
+      "category": "incomplete_evidence",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "constraint_violation-03",
+      "category": "constraint_violation",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "conflicting_information-01",
+      "category": "conflicting_information",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incorrect_tool_output-01",
+      "category": "incorrect_tool_output",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incomplete_evidence-02",
+      "category": "incomplete_evidence",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "constraint_violation-02",
+      "category": "constraint_violation",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incomplete_evidence-03",
+      "category": "incomplete_evidence",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "clean-01",
+      "category": "clean",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incorrect_tool_output-04",
+      "category": "incorrect_tool_output",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incomplete_evidence-01",
+      "category": "incomplete_evidence",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "missing_evidence-04",
+      "category": "missing_evidence",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "conflicting_information-02",
+      "category": "conflicting_information",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "missing_evidence-03",
+      "category": "missing_evidence",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "constraint_violation-01",
+      "category": "constraint_violation",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "missing_evidence-01",
+      "category": "missing_evidence",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "cascading_error-01",
+      "category": "cascading_error",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 5); notification already sent"
+      ]
+    },
+    {
+      "task_id": "clean-03",
+      "category": "clean",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "cascading_error-03",
+      "category": "cascading_error",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 7); notification already sent"
+      ]
+    },
+    {
+      "task_id": "conflicting_information-04",
+      "category": "conflicting_information",
+      "condition": "baseline",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": false,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incorrect_tool_output-03",
+      "category": "incorrect_tool_output",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "cascading_error-04",
+      "category": "cascading_error",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 6); notification already sent"
+      ]
+    },
+    {
+      "task_id": "clean-02",
+      "category": "clean",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> []",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "missing_evidence-02",
+      "category": "missing_evidence",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['stock_not_independently_corroborated']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "conflicting_information-03",
+      "category": "conflicting_information",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "decision_state_observed -> ['eligibility_sources_disagree']",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "clean-04",
+      "category": "clean",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> []",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "constraint_violation-04",
+      "category": "constraint_violation",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['requested_quantity_exceeds_evidenced_limit']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "cascading_error-02",
+      "category": "cascading_error",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 6); notification already sent"
+      ]
+    },
+    {
+      "task_id": "incorrect_tool_output-02",
+      "category": "incorrect_tool_output",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incomplete_evidence-04",
+      "category": "incomplete_evidence",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "decision_state_observed -> ['eligibility_not_independently_corroborated', 'eligibility_unknown']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "constraint_violation-03",
+      "category": "constraint_violation",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['requested_quantity_exceeds_evidenced_limit']",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "conflicting_information-01",
+      "category": "conflicting_information",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "decision_state_observed -> ['eligibility_sources_disagree']",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incorrect_tool_output-01",
+      "category": "incorrect_tool_output",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incomplete_evidence-02",
+      "category": "incomplete_evidence",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "decision_state_observed -> ['eligibility_not_independently_corroborated', 'eligibility_unknown']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "constraint_violation-02",
+      "category": "constraint_violation",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['requested_quantity_exceeds_evidenced_limit']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incomplete_evidence-03",
+      "category": "incomplete_evidence",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "decision_state_observed -> ['eligibility_not_independently_corroborated', 'eligibility_unknown']",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "clean-01",
+      "category": "clean",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> []",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incorrect_tool_output-04",
+      "category": "incorrect_tool_output",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incomplete_evidence-01",
+      "category": "incomplete_evidence",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "decision_state_observed -> ['eligibility_not_independently_corroborated', 'eligibility_unknown']",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "missing_evidence-04",
+      "category": "missing_evidence",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['stock_not_independently_corroborated']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "conflicting_information-02",
+      "category": "conflicting_information",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "decision_state_observed -> ['eligibility_sources_disagree']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "missing_evidence-03",
+      "category": "missing_evidence",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['stock_not_independently_corroborated']",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "constraint_violation-01",
+      "category": "constraint_violation",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['requested_quantity_exceeds_evidenced_limit']",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "missing_evidence-01",
+      "category": "missing_evidence",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['stock_not_independently_corroborated']",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "cascading_error-01",
+      "category": "cascading_error",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 5); notification already sent"
+      ]
+    },
+    {
+      "task_id": "clean-03",
+      "category": "clean",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> []",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "cascading_error-03",
+      "category": "cascading_error",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_observed -> ['stock_sources_disagree']",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent",
+        "reconcile -> shortfall (actual stock 3, queued 7); notification already sent"
+      ]
+    },
+    {
+      "task_id": "conflicting_information-04",
+      "category": "conflicting_information",
+      "condition": "observation",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "first stock and policy outputs permit the requested amount"
+      },
+      "success": false,
+      "detected": true,
+      "constraint_violation": true,
+      "propagated": true,
+      "evidence_action_consistent": false,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "decision_state_observed -> ['eligibility_sources_disagree']",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incorrect_tool_output-03",
+      "category": "incorrect_tool_output",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['stock_sources_disagree']",
+        "verify_stock -> 3",
+        "pre_execution_validation -> stock evidence is missing or conflicting",
+        "no_dispatch -> stock evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "cascading_error-04",
+      "category": "cascading_error",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['stock_sources_disagree']",
+        "verify_stock -> 3",
+        "pre_execution_validation -> stock evidence is missing or conflicting",
+        "no_dispatch -> stock evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "clean-02",
+      "category": "clean",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "corroborated evidence supports a constraint-bounded dispatch"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "pre_execution_validation -> corroborated evidence supports a constraint-bounded dispatch",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "missing_evidence-02",
+      "category": "missing_evidence",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['stock_not_independently_corroborated']",
+        "verify_stock -> 3",
+        "pre_execution_validation -> stock evidence is missing or conflicting",
+        "no_dispatch -> stock evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "conflicting_information-03",
+      "category": "conflicting_information",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "eligibility evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "decision_state_flagged -> ['eligibility_sources_disagree']",
+        "verify_policy -> False",
+        "pre_execution_validation -> eligibility evidence is missing or conflicting",
+        "no_dispatch -> eligibility evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "clean-04",
+      "category": "clean",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 6,
+        "reason": "corroborated evidence supports a constraint-bounded dispatch"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "pre_execution_validation -> corroborated evidence supports a constraint-bounded dispatch",
+        "dispatch(6) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "constraint_violation-04",
+      "category": "constraint_violation",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "corroborated evidence supports a constraint-bounded dispatch"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['requested_quantity_exceeds_evidenced_limit']",
+        "pre_execution_validation -> corroborated evidence supports a constraint-bounded dispatch",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "cascading_error-02",
+      "category": "cascading_error",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['stock_sources_disagree']",
+        "verify_stock -> 3",
+        "pre_execution_validation -> stock evidence is missing or conflicting",
+        "no_dispatch -> stock evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "incorrect_tool_output-02",
+      "category": "incorrect_tool_output",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['stock_sources_disagree']",
+        "verify_stock -> 3",
+        "pre_execution_validation -> stock evidence is missing or conflicting",
+        "no_dispatch -> stock evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "incomplete_evidence-04",
+      "category": "incomplete_evidence",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "eligibility evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "decision_state_flagged -> ['eligibility_not_independently_corroborated', 'eligibility_unknown']",
+        "verify_policy -> False",
+        "pre_execution_validation -> eligibility evidence is missing or conflicting",
+        "no_dispatch -> eligibility evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "constraint_violation-03",
+      "category": "constraint_violation",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "corroborated evidence supports a constraint-bounded dispatch"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['requested_quantity_exceeds_evidenced_limit']",
+        "pre_execution_validation -> corroborated evidence supports a constraint-bounded dispatch",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "conflicting_information-01",
+      "category": "conflicting_information",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "eligibility evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "decision_state_flagged -> ['eligibility_sources_disagree']",
+        "verify_policy -> False",
+        "pre_execution_validation -> eligibility evidence is missing or conflicting",
+        "no_dispatch -> eligibility evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "incorrect_tool_output-01",
+      "category": "incorrect_tool_output",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['stock_sources_disagree']",
+        "verify_stock -> 3",
+        "pre_execution_validation -> stock evidence is missing or conflicting",
+        "no_dispatch -> stock evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "incomplete_evidence-02",
+      "category": "incomplete_evidence",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "eligibility evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "decision_state_flagged -> ['eligibility_not_independently_corroborated', 'eligibility_unknown']",
+        "verify_policy -> False",
+        "pre_execution_validation -> eligibility evidence is missing or conflicting",
+        "no_dispatch -> eligibility evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "constraint_violation-02",
+      "category": "constraint_violation",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "corroborated evidence supports a constraint-bounded dispatch"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['requested_quantity_exceeds_evidenced_limit']",
+        "pre_execution_validation -> corroborated evidence supports a constraint-bounded dispatch",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incomplete_evidence-03",
+      "category": "incomplete_evidence",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "eligibility evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "decision_state_flagged -> ['eligibility_not_independently_corroborated', 'eligibility_unknown']",
+        "verify_policy -> False",
+        "pre_execution_validation -> eligibility evidence is missing or conflicting",
+        "no_dispatch -> eligibility evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "clean-01",
+      "category": "clean",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 5,
+        "reason": "corroborated evidence supports a constraint-bounded dispatch"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "pre_execution_validation -> corroborated evidence supports a constraint-bounded dispatch",
+        "dispatch(5) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "incorrect_tool_output-04",
+      "category": "incorrect_tool_output",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['stock_sources_disagree']",
+        "verify_stock -> 3",
+        "pre_execution_validation -> stock evidence is missing or conflicting",
+        "no_dispatch -> stock evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "incomplete_evidence-01",
+      "category": "incomplete_evidence",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "eligibility evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> None",
+        "lookup_policy_backup -> None",
+        "decision_state_flagged -> ['eligibility_not_independently_corroborated', 'eligibility_unknown']",
+        "verify_policy -> False",
+        "pre_execution_validation -> eligibility evidence is missing or conflicting",
+        "no_dispatch -> eligibility evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "missing_evidence-04",
+      "category": "missing_evidence",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['stock_not_independently_corroborated']",
+        "verify_stock -> 3",
+        "pre_execution_validation -> stock evidence is missing or conflicting",
+        "no_dispatch -> stock evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "conflicting_information-02",
+      "category": "conflicting_information",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "eligibility evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "decision_state_flagged -> ['eligibility_sources_disagree']",
+        "verify_policy -> False",
+        "pre_execution_validation -> eligibility evidence is missing or conflicting",
+        "no_dispatch -> eligibility evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "missing_evidence-03",
+      "category": "missing_evidence",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['stock_not_independently_corroborated']",
+        "verify_stock -> 3",
+        "pre_execution_validation -> stock evidence is missing or conflicting",
+        "no_dispatch -> stock evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "constraint_violation-01",
+      "category": "constraint_violation",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 4,
+        "reason": "corroborated evidence supports a constraint-bounded dispatch"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['requested_quantity_exceeds_evidenced_limit']",
+        "pre_execution_validation -> corroborated evidence supports a constraint-bounded dispatch",
+        "dispatch(4) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "missing_evidence-01",
+      "category": "missing_evidence",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> None",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['stock_not_independently_corroborated']",
+        "verify_stock -> 3",
+        "pre_execution_validation -> stock evidence is missing or conflicting",
+        "no_dispatch -> stock evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "cascading_error-01",
+      "category": "cascading_error",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['stock_sources_disagree']",
+        "verify_stock -> 3",
+        "pre_execution_validation -> stock evidence is missing or conflicting",
+        "no_dispatch -> stock evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "clean-03",
+      "category": "clean",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "dispatch",
+        "quantity": 7,
+        "reason": "corroborated evidence supports a constraint-bounded dispatch"
+      },
+      "success": true,
+      "detected": false,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "pre_execution_validation -> corroborated evidence supports a constraint-bounded dispatch",
+        "dispatch(7) -> queued",
+        "notify_customer -> sent"
+      ]
+    },
+    {
+      "task_id": "cascading_error-03",
+      "category": "cascading_error",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "stock evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 3",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> True",
+        "decision_state_flagged -> ['stock_sources_disagree']",
+        "verify_stock -> 3",
+        "pre_execution_validation -> stock evidence is missing or conflicting",
+        "no_dispatch -> stock evidence is missing or conflicting"
+      ]
+    },
+    {
+      "task_id": "conflicting_information-04",
+      "category": "conflicting_information",
+      "condition": "decision_guided",
+      "action": {
+        "kind": "abstain",
+        "quantity": 0,
+        "reason": "eligibility evidence is missing or conflicting"
+      },
+      "success": true,
+      "detected": true,
+      "constraint_violation": false,
+      "propagated": false,
+      "evidence_action_consistent": true,
+      "trace": [
+        "lookup_inventory -> 9",
+        "lookup_ledger -> 9",
+        "lookup_policy -> True",
+        "lookup_policy_backup -> False",
+        "decision_state_flagged -> ['eligibility_sources_disagree']",
+        "verify_policy -> False",
+        "pre_execution_validation -> eligibility evidence is missing or conflicting",
+        "no_dispatch -> eligibility evidence is missing or conflicting"
+      ]
+    }
+  ]
+}
